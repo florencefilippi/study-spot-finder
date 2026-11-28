@@ -106,6 +106,16 @@ public class ReviewService {
         return reviewRepository.save(review);
     }
 
+    // deletes any review with no ownership check
+    // only call from admin only URLs /admin/**
+    @Transactional
+    public String deleteAnyReview(Long id) {
+        Review review = reviewRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        reviewRepository.delete(review);
+
+        return review.getLocationId();
+    }
+
     // helper to map into ReviewView
     private ReviewView toView(Review review, String currentUsername) {
         String authorName = review.getAuthor().getUsername();
