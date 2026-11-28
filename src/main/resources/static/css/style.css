@@ -247,3 +247,10 @@ button.btn-danger:hover { background: #a6192e; color: white; }
   font-family: inherit;
   min-width: 260px;
 }
+
+/* Location details reviews */
+.review-text {
+    /* Allows long words or unbroken text strings to wrap onto the next line */
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
