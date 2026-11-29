@@ -164,7 +164,7 @@ public class ReviewService {
             throw new ReviewValidationException("Please choose a rating.");
         }
         if (rating < Review.MIN_RATING || rating > Review.MAX_RATING) {
-            throw new ReviewValidationException("Rating must be between" + Review.MIN_RATING + " and " + Review.MAX_RATING + ".");
+            throw new ReviewValidationException("Rating must be between " + Review.MIN_RATING + " and " + Review.MAX_RATING + ".");
         }
     }
 }
