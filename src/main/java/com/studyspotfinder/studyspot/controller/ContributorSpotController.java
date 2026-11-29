@@ -17,6 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.studyspotfinder.studyspot.model.Spot;
 import com.studyspotfinder.studyspot.model.SpotForm;
 import com.studyspotfinder.studyspot.repository.SpotRepository;
+import com.studyspotfinder.studyspot.service.GeocodingService;
 
 import jakarta.validation.Valid;
 
@@ -29,9 +30,11 @@ public class ContributorSpotController {
             "Indoor Seating", "Technical Seating", "Social Lounge");
 
     private final SpotRepository spots;
+    private final GeocodingService spots;
 
-    public ContributorSpotController(SpotRepository spots) {
+    public ContributorSpotController(SpotRepository spots, GeocodingService geocodingService) {
         this.spots = spots;
+        this.geocodingService = geocodingService;
     }
 
     @GetMapping
@@ -55,7 +58,13 @@ public class ContributorSpotController {
             return "spot-form";
         }
         Spot spot = new Spot(principal.getName()); // the logged-in user becomes the owner
-        copyInto(form, spot);
+        try {
+            copyInto(form, spot);
+        } catch (IllegalArgumentException ex) {
+            result.rejectValue("address", "address.notFound", ex.getMessage());
+            showForm(model, form, "/contributor/spots", "Add a study spot");
+            return "spot-form";
+        }
         spots.save(spot);
         return "redirect:/contributor/spots";
     }
@@ -66,8 +75,7 @@ public class ContributorSpotController {
         SpotForm form = new SpotForm();
         form.setName(spot.getName());
         form.setType(spot.getType());
-        form.setLatitude(spot.getLatitude());
-        form.setLongitude(spot.getLongitude());
+        form.setAddress(spot.getAddress());
         form.setDescription(spot.getDescription());
         form.setOpeningHours(spot.getOpeningHours());
         showForm(model, form, "/contributor/spots/" + id, "Edit study spot");
@@ -83,7 +91,13 @@ public class ContributorSpotController {
             showForm(model, form, "/contributor/spots/" + id, "Edit study spot");
             return "spot-form";
         }
-        copyInto(form, spot);
+        try {
+            copyInto(form, spot);
+        } catch (IllegalArgumentException ex) {
+            result.rejectValue("address", "address.notFound", ex.getMessage());
+            showForm(model, form, "/contributor/spots/" + id, "Edit study spot");
+            return "spot-form";
+        }
         spots.save(spot);
         return "redirect:/contributor/spots";
     }
@@ -123,6 +137,7 @@ public class ContributorSpotController {
             GeocodingService.Coordinates coords = geocodingService.geocode(address)
                     .orElseThrow(() -> new IllegalArgumentException(
                             "Could not find coordinates for address: " + address));
+            spot.setAddress(address);
             spot.setLatitude(coords.lat());
             spot.setLongitude(coords.lon());
         }
