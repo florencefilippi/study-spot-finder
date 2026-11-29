@@ -34,27 +34,37 @@ public class LocationController {
     }
 
     @GetMapping("/locations/details")
-    public String locationDetails(@RequestParam(required = false) String id, Model model, Principal principal) {
+    public String locationDetails(
+        @RequestParam(required = false) String id, 
+        Model model, 
+        Principal principal
+    ) {
         LocationSummary location = locationLookup.findById(id).orElseThrow(() -> new LocationNotFoundException(id));
 
         return showDetails(location, principal.getName(), model);
     }
 
     @PostMapping("/locations/reviews")
-    public String addReview(@RequestParam(required = false) String locationId, 
-                                        @RequestParam(defaultValue = "") 
-                                        String text, Principal principal, Model model, RedirectAttributes redirectAttributes) {
+    public String addReview(
+        @RequestParam(required = false) String locationId, 
+        @RequestParam(defaultValue = "") String text, 
+        @RequestParam (required = false) Integer rating,
+        Principal principal, 
+        Model model, 
+        RedirectAttributes redirectAttributes
+    ) {
         // author is the logged in user
         String username = principal.getName();
 
         try {
-            reviewService.addReview(locationId, username, text);
+            reviewService.addReview(locationId, username, text, rating);
         } catch (ReviewValidationException e) {
             // show same page again with the error
             // keeps what was typed
             LocationSummary location = locationLookup.findById(locationId).orElseThrow(() -> new LocationNotFoundException(locationId));
             model.addAttribute("error", e.getMessage());
             model.addAttribute("text", text);
+            model.addAttribute("rating", rating);
             return showDetails(location, username, model);
         }
         // locationNotFOundException is not caught here

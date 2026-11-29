@@ -54,7 +54,7 @@ public class ReviewService {
     }
 
     // username always comes from the logged in user
-    public Review addReview(String locationId, String username, String rawText) {
+    public Review addReview(String locationId, String username, String rawText, Integer rating) {
         // location must exist
         if (locationLookup.findById(locationId).isEmpty()) {
             // no location was found
@@ -62,6 +62,7 @@ public class ReviewService {
         }
 
         String text = cleanText(rawText);
+        checkRating(rating);
 
         // one review per user per location
         if (hasReviewed(username, locationId)) {
@@ -73,7 +74,9 @@ public class ReviewService {
         
         // save
         // if two submits arrive at same moment both could pass step 3 might need fix
-        return reviewRepository.saveAndFlush(new Review(locationId, author, text, Instant.now()));
+        Review review = new Review(locationId, author, text, Instant.now());
+        review.setRating(rating);
+        return reviewRepository.saveAndFlush(review);
     }
 
     // returns the review only if it belongs to this user
@@ -146,5 +149,16 @@ public class ReviewService {
         }
 
         return cleaned;
+    }
+
+    // shared by add and edit
+    // select on page can be bypassed so check here
+    private void checkRating(Integer rating) {
+        if (rating == null) {
+            throw new ReviewValidationException("Please choose a rating.");
+        }
+        if (rating < Review.MIN_RATING || rating > Review.MAX_RATING) {
+            throw new ReviewValidationException("Rating must be between" + Review.MIN_RATING + " and " + Review.MAX_RATING + ".");
+        }
     }
 }

@@ -32,6 +32,17 @@
                 <form th:unless="${alreadyReviewed}" class="stack" th:action="@{/locations/reviews}" method="post">
                     <input type="hidden" name="locationId" th:value="${location.id}">
 
+                    <!-- star ratings -->
+                    <label for="rating">Your rating</label>
+                    <select id="rating" name="rating" required>
+                        <option value="">Choose a rating</option>
+                        <option value="5" th:selected="${rating == 5}">5 stars</option>
+                        <option value="4" th:selected="${rating == 4}">4 stars</option>
+                        <option value="3" th:selected="${rating == 3}">3 stars</option>
+                        <option value="2" th:selected="${rating == 2}">2 stars</option>
+                        <option value="1" th:selected="${rating == 1}">1 star</option>
+                    </select>
+
                     <label for="text">Your review</label>
                     <textarea id="text" name="text" rows="5" required
                         th:maxlength="${maxLength}"
@@ -53,6 +64,13 @@
                         <strong th:text="${review.author}">username</strong> · 
                         <span th:text="${review.postedOn}">date</span>
                     </p>
+
+                    <p class="review-rating" th:if="${review.rating != null}">
+                        <span aria-hidden="true"
+                              th:text="${#strings.repeat('★', review.rating) + #strings.repeat('☆', 5 - review.rating)}">★★★★☆</span>
+                        <span th:text="|(${review.rating}/5)|">(4/5)</span>
+                    </p>
+
                     <p class="review-text" th:text="${review.text}">review text</p>
 
                     <!-- only on the logged in users own review -->
