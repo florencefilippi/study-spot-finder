@@ -65,6 +65,7 @@
                         <span th:text="${review.postedOn}">date</span>
                     </p>
 
+                    <!-- star ratings -->
                     <p class="review-rating" th:if="${review.rating != null}">
                         <span aria-hidden="true"
                               th:text="${#strings.repeat('★', review.rating) + #strings.repeat('☆', 5 - review.rating)}">★★★★☆</span>

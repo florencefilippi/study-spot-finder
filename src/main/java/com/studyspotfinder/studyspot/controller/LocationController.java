@@ -92,7 +92,7 @@ public class LocationController {
         // throws 404 or 403 if review is missing or not yours
         Review review = reviewService.findOwnedReview(id, principal.getName());
 
-        showEditForm(review, review.getText(), model);
+        showEditForm(review, review.getText(), review.getRating(), model);
 
         return "review-form";
     }
@@ -101,6 +101,7 @@ public class LocationController {
     public String updateReview(
         @PathVariable Long id,
         @RequestParam(defaultValue = "") String text,
+        @RequestParam(required = false) Integer rating,
         Principal principal,
         Model model,
         RedirectAttributes redirectAttributes
@@ -108,7 +109,7 @@ public class LocationController {
         String username = principal.getName();
 
         try {
-            Review review = reviewService.updateReview(id, username, text);
+            Review review = reviewService.updateReview(id, username, text, rating);
 
             redirectAttributes.addAttribute("id", review.getLocationId());
             redirectAttributes.addFlashAttribute("success", "Review updated.");
@@ -120,7 +121,7 @@ public class LocationController {
             Review review = reviewService.findOwnedReview(id, username);
 
             model.addAttribute("error", e.getMessage());
-            showEditForm(review, text, model);
+            showEditForm(review, text, rating, model);
 
             return "review-form";
         }
@@ -137,10 +138,11 @@ public class LocationController {
     }
 
     // everything edit page needs
-    private void showEditForm(Review review, String text, Model model) {
+    private void showEditForm(Review review, String text, Integer rating, Model model) {
         model.addAttribute("reviewId", review.getId());
         model.addAttribute("locationId", review.getLocationId());
         model.addAttribute("text", text);
+        model.addAttribute("rating", rating);
         model.addAttribute("maxLength", Review.MAX_TEXT_LENGTH);
     }
 }

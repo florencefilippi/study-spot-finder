@@ -103,10 +103,16 @@ public class ReviewService {
 
     // changes the text of users own review
     @Transactional
-    public Review updateReview(Long id, String username, String rawText) {
+    public Review updateReview(Long id, String username, String rawText, Integer rating) {
         Review review = findOwnedReview(id, username);
-        review.setText(cleanText(rawText));
-        return reviewRepository.save(review);
+
+        // check first so review isnt half changed
+        String text = cleanText(rawText);
+        checkRating(rating);
+
+        review.setText(text);
+        review.setRating(rating);
+        return  reviewRepository.save(review);
     }
 
     // deletes any review with no ownership check
