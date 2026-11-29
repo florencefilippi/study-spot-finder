@@ -123,8 +123,6 @@ public class ContributorSpotController {
             GeocodingService.Coordinates coords = geocodingService.geocode(address)
                     .orElseThrow(() -> new IllegalArgumentException(
                             "Could not find coordinates for address: " + address));
-    
-            spot.setAddress(address);
             spot.setLatitude(coords.lat());
             spot.setLongitude(coords.lon());
         }
