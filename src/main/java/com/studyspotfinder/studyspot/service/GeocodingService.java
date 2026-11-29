@@ -6,20 +6,24 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 @Service
 public class GeocodingService {
 
     private final RestClient restClient;
+    private final JsonMapper jsonMapper;
     private final String apiKey;
-
+    
+    
     public record Coordinates(double lat, double lon) {}
 
     public GeocodingService(
             RestClient.Builder builder,
             @Value("${geoapify.api-key}") String apiKey) {
         this.restClient = builder.baseUrl("https://api.geoapify.com").build();
+        this.jsonMapper = JsonMapper.shared();
         this.apiKey = apiKey;
     }
 
@@ -37,12 +41,13 @@ public class GeocodingService {
                         .queryParam("apiKey", apiKey)
                         .build())
                 .retrieve()
-                .body(JsonNode.class);
+                .body(String.class);
 
         if (body == null) {
             return Optional.empty();
         }
 
+        JsonNode body = jsonMapper.readTree(responseBody);
         JsonNode coords = body.path("features").path(0).path("geometry").path("coordinates");
         if (!coords.isArray() || coords.size() < 2) {
             return Optional.empty();
