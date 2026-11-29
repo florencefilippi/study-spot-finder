@@ -1,6 +1,9 @@
 package com.studyspotfinder.studyspot.controller;
+import com.studyspotfinder.studyspot.model.BusinessRequest;                   
+import com.studyspotfinder.studyspot.model.BusinessRequestStatus;              
 import com.studyspotfinder.studyspot.model.Suggestion;
 import com.studyspotfinder.studyspot.model.SuggestionStatus;
+import com.studyspotfinder.studyspot.repository.BusinessRequestRepository;    
 import com.studyspotfinder.studyspot.repository.SuggestionRepository;
 
 import java.time.ZoneId;
@@ -31,14 +34,18 @@ public class AdminController {
     private final UserRepository userRepository;
     private final ProfileRepository profileRepository;
     private final SuggestionRepository suggestionRepository;
+    private final BusinessRequestRepository businessRequestRepository;  
 
     private static final DateTimeFormatter DATE_FORMAT =
             DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH).withZone(ZoneId.of("America/Vancouver"));
 
-    public AdminController(UserRepository userRepository, ProfileRepository profileRepository, SuggestionRepository suggestionRepository) {
+    public AdminController(UserRepository userRepository, ProfileRepository profileRepository,
+                           SuggestionRepository suggestionRepository,
+                           BusinessRequestRepository businessRequestRepository) {   
         this.userRepository = userRepository;
         this.profileRepository = profileRepository;
         this.suggestionRepository = suggestionRepository;
+        this.businessRequestRepository = businessRequestRepository;   
     }
 
     @GetMapping("/users")
@@ -143,5 +150,74 @@ public class AdminController {
     private Optional<Suggestion> findPending(Long id) {
         return suggestionRepository.findById(id)
                 .filter(s -> s.getStatus() == SuggestionStatus.PENDING);
+    }
+
+    @GetMapping("/business-requests")
+    public String listBusinessRequests(Model model) {
+        model.addAttribute("requests",
+                businessRequestRepository.findByStatusOrderByCreatedAtAsc(BusinessRequestStatus.PENDING));
+        model.addAttribute("dateFormat", DATE_FORMAT);
+        return "admin-business-requests";
+    }
+
+    @PostMapping("/business-requests/{id}/approve")
+    public String approveBusinessRequest(@PathVariable Long id, RedirectAttributes redirect) {
+        Optional<BusinessRequest> found = findPendingRequest(id);
+        if (found.isEmpty()) {
+            redirect.addFlashAttribute("error", "That request doesn't exist or was already reviewed.");
+            return "redirect:/admin/business-requests";
+        }
+
+        BusinessRequest req = found.get();
+        Optional<User> user = userRepository.findByUsername(req.getUsername());
+        if (user.isEmpty()) {
+            // the account was deleted after asking
+            req.setStatus(BusinessRequestStatus.REJECTED);
+            req.setRejectionReason("Account no longer exists.");
+            businessRequestRepository.save(req);
+            redirect.addFlashAttribute("error", "That account no longer exists, so the request was closed.");
+            return "redirect:/admin/business-requests";
+        }
+
+        // promote them to contributor (takes effect at their next login)
+        user.get().setRole(Role.CONTRIBUTOR);
+        userRepository.save(user.get());
+        req.setStatus(BusinessRequestStatus.APPROVED);
+        businessRequestRepository.save(req);
+
+        redirect.addFlashAttribute("success",
+                "Approved " + req.getUsername() + " as a business owner for \"" + req.getBusinessName() + "\".");
+        return "redirect:/admin/business-requests";
+    }
+
+    @PostMapping("/business-requests/{id}/reject")
+    public String rejectBusinessRequest(@PathVariable Long id,
+                                        @RequestParam(defaultValue = "") String reason,
+                                        RedirectAttributes redirect) {
+        Optional<BusinessRequest> found = findPendingRequest(id);
+        if (found.isEmpty()) {
+            redirect.addFlashAttribute("error", "That request doesn't exist or was already reviewed.");
+            return "redirect:/admin/business-requests";
+        }
+
+        String trimmed = reason.trim();
+        if (trimmed.length() > 500) {
+            redirect.addFlashAttribute("error", "The reason must be 500 characters or less.");
+            return "redirect:/admin/business-requests";
+        }
+
+        BusinessRequest req = found.get();
+        req.setStatus(BusinessRequestStatus.REJECTED);
+        req.setRejectionReason(trimmed.isEmpty() ? null : trimmed);
+        businessRequestRepository.save(req);
+
+        redirect.addFlashAttribute("success", "Rejected the request from " + req.getUsername() + ".");
+        return "redirect:/admin/business-requests";
+    }
+
+    // only PENDING requests can be approved or rejected
+    private Optional<BusinessRequest> findPendingRequest(Long id) {
+        return businessRequestRepository.findById(id)
+                .filter(r -> r.getStatus() == BusinessRequestStatus.PENDING);
     }
 }
