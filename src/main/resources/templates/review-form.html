@@ -10,6 +10,17 @@
             <h1>Edit your review</h1>
 
             <form class="stack" th:action="@{/locations/reviews/{id}/edit(id=${reviewId})}" method="post">
+                <label for="rating">Your rating</label>
+                <!-- edit rating -->
+                <select id="rating" name="rating" required>
+                    <option value="">Choose a rating</option>
+                    <option value="5" th:selected="${rating == 5}">5 stars</option>
+                    <option value="4" th:selected="${rating == 4}">4 stars</option>
+                    <option value="3" th:selected="${rating == 3}">3 stars</option>
+                    <option value="2" th:selected="${rating == 2}">2 stars</option>
+                    <option value="1" th:selected="${rating == 1}">1 star</option>
+                </select>
+
                 <label for="text">Your review</label>
                 <textarea id="text" name="text" rows="5" required
                     th:maxlength="${maxLength}" th:text="${text}">

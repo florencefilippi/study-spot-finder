@@ -53,8 +53,17 @@ public class ReviewService {
         return reviewRepository.existsByAuthor_UsernameAndLocationId(username, locationId);
     }
 
+    // null if no reviews
+    public Double getAverageRating(String locationId) {
+        return reviewRepository.findAverageRating(locationId);
+    }
+
+    public long countRatings(String locationId) {
+        return reviewRepository.countByLocationIdAndRatingIsNotNull(locationId);
+    }
+
     // username always comes from the logged in user
-    public Review addReview(String locationId, String username, String rawText) {
+    public Review addReview(String locationId, String username, String rawText, Integer rating) {
         // location must exist
         if (locationLookup.findById(locationId).isEmpty()) {
             // no location was found
@@ -62,6 +71,7 @@ public class ReviewService {
         }
 
         String text = cleanText(rawText);
+        checkRating(rating);
 
         // one review per user per location
         if (hasReviewed(username, locationId)) {
@@ -73,7 +83,9 @@ public class ReviewService {
         
         // save
         // if two submits arrive at same moment both could pass step 3 might need fix
-        return reviewRepository.saveAndFlush(new Review(locationId, author, text, Instant.now()));
+        Review review = new Review(locationId, author, text, Instant.now());
+        review.setRating(rating);
+        return reviewRepository.saveAndFlush(review);
     }
 
     // returns the review only if it belongs to this user
@@ -100,10 +112,26 @@ public class ReviewService {
 
     // changes the text of users own review
     @Transactional
-    public Review updateReview(Long id, String username, String rawText) {
+    public Review updateReview(Long id, String username, String rawText, Integer rating) {
         Review review = findOwnedReview(id, username);
-        review.setText(cleanText(rawText));
-        return reviewRepository.save(review);
+
+        // check first so review isnt half changed
+        String text = cleanText(rawText);
+        checkRating(rating);
+
+        review.setText(text);
+        review.setRating(rating);
+        return  reviewRepository.save(review);
+    }
+
+    // deletes any review with no ownership check
+    // only call from admin only URLs /admin/**
+    @Transactional
+    public String deleteAnyReview(Long id) {
+        Review review = reviewRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        reviewRepository.delete(review);
+
+        return review.getLocationId();
     }
 
     // helper to map into ReviewView
@@ -115,6 +143,7 @@ public class ReviewService {
             review.getId(),
             authorName, 
             review.getText(), 
+            review.getRating(),
             DATE_FORMAT.format(review.getCreatedAt()),
             mine
         );
@@ -135,5 +164,16 @@ public class ReviewService {
         }
 
         return cleaned;
+    }
+
+    // shared by add and edit
+    // select on page can be bypassed so check here
+    private void checkRating(Integer rating) {
+        if (rating == null) {
+            throw new ReviewValidationException("Please choose a rating.");
+        }
+        if (rating < Review.MIN_RATING || rating > Review.MAX_RATING) {
+            throw new ReviewValidationException("Rating must be between " + Review.MIN_RATING + " and " + Review.MAX_RATING + ".");
+        }
     }
 }

@@ -26,6 +26,8 @@ import jakarta.persistence.UniqueConstraint;
 public class Review {
     
     public static final int MAX_TEXT_LENGTH = 1000;
+    public static final int MIN_RATING = 1;
+    public static final int MAX_RATING = 5;
 
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -41,6 +43,10 @@ public class Review {
 
     @Column(name = "review_text", nullable = false, length = MAX_TEXT_LENGTH)
     private String text;
+
+    // 1 to 5 stars, null for reviews written before ratings exist
+    @Column(name = "rating")
+    private Integer rating;
 
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
@@ -60,8 +66,10 @@ public class Review {
     public String getLocationId() { return locationId; }
     public User getAuthor() { return author; }
     public String getText() { return text; }
+    public Integer getRating() { return rating;}
     public Instant getCreatedAt() { return createdAt; }
 
     // setters
     public void setText(String text) {this.text = text; }
+    public void setRating(Integer rating) {this.rating = rating; }
 }
