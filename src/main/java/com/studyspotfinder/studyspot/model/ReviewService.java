@@ -125,6 +125,7 @@ public class ReviewService {
             review.getId(),
             authorName, 
             review.getText(), 
+            review.getRating(),
             DATE_FORMAT.format(review.getCreatedAt()),
             mine
         );
