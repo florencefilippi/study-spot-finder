@@ -68,12 +68,12 @@ public class SavedSpotController {
 
     @PostMapping("/saved")
     @ResponseBody
-    public String postSavedSpots(Authentication authentication, @RequestParam String spotId, @RequestParam String spotName) {
+    public String postSavedSpots(Authentication authentication, @RequestParam String spotId, @RequestParam String spotName, @RequestParam(required = false) Double latitude, @RequestParam(required = false) Double longitude) {
         
         User loggedinUser = currentUser(authentication);
 
         if(!savedSpotRepository.existsByUserAndSpotId(loggedinUser, spotId)){
-            savedSpotRepository.save(new SavedSpot(loggedinUser, spotName, spotId));
+            savedSpotRepository.save(new SavedSpot(loggedinUser, spotName, spotId, latitude, longitude));
             return "saved";
         }
         return "already saved";

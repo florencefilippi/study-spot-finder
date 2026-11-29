@@ -8,6 +8,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.GenerationType;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 @Entity 
 @Table(name = "saved_spots")
@@ -29,10 +31,18 @@ public class SavedSpot {
     @Column(nullable = false)
     private String spotId;
 
-    public SavedSpot(User user, String spotName, String spotId){
+    @Column(nullable = true)
+    private Double latitude;
+
+    @Column(nullable = true)
+    private Double longitude;
+
+    public SavedSpot(User user, String spotName, String spotId, Double latitude, Double longitude){
         this.user = user;
         this.spotName = spotName;
         this.spotId = spotId;
+        this.latitude = latitude;
+        this.longitude = longitude;
     }
 
     // Getters (We don't need to ability to set these variables)
@@ -47,5 +57,21 @@ public class SavedSpot {
     }
     public Long getId(){
         return id;
+    }
+    public Double getLatitude(){
+        return latitude;
+    }
+    public Double getLongitude(){
+        return longitude;
+    }
+
+    // Link to this spot on Google Maps (exact location if coordinates were saved)
+    public String getMapsUrl(){
+        String query = URLEncoder.encode(spotName, StandardCharsets.UTF_8);
+
+        if(latitude != null && longitude != null){
+            query = query +"+("+ latitude+ "," + longitude + ")";
+        }
+        return "https://www.google.com/maps/search/?api=1&query=" + query;
     }
 }

@@ -181,7 +181,7 @@ function onEachFeature(feature, layer) {
             ${detailsUrl ? 
                 `<a href="${detailsUrl}" style="color: #0078A8; display: block;">View Details &amp; Reviews</a>` : ''
             }
-            ${feature.id ? (isSaved ? `<button class="save-spot-btn saved" disabled>Saved ✓</button>` : `<button class="save-spot-btn" data-spot-id="${escapeHtml(feature.id)}" data-spot-name="${escapeHtml(name)}">Save</button>`) : ''}
+            ${feature.id ? (isSaved ? `<button class="save-spot-btn saved" disabled>Saved ✓</button>` : `<button class="save-spot-btn" data-spot-id="${escapeHtml(feature.id)}" data-spot-name="${escapeHtml(name)}" data-lat="${lat}" data-lon="${lon}">Save</button>`) : ''}
             <span class="save-message"></span>
         </div>
     `);
@@ -270,7 +270,9 @@ document.addEventListener('click', async function (event) {
         headers: { [csrfHeader]: csrfToken},
         body: new URLSearchParams({
             spotId: btn.dataset.spotId,
-            spotName: btn.dataset.spotName
+            spotName: btn.dataset.spotName,
+            latitude: btn.dataset.lat,
+            longitude: btn.dataset.lon
         })
     });
 
