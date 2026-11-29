@@ -6,6 +6,7 @@ const map = L.map("map").setView([initialLat, initialLng], 15);
 const cafeGeoJSONPath = "data/vancouver-cafes.geojson";
 const sfuGeoJSONPath = "data/sfu-studySpots.geojson";
 let savedIds = new Set();
+let saveCounts = {};
 
 // Initialize a Layer Group for markers
 const markersLayer = L.layerGroup().addTo(map);
@@ -108,6 +109,21 @@ async function loadSavedIds() {
   }
 }
 
+// Loads all the how many time each location is saved
+async function loadSavedCounts() {
+  try {
+    const res = await fetch("/api/saved/counts");
+    if (!res.ok) {
+      throw new Error("Failed to load the number of saves for location");
+    }
+    saveCounts = await res.json();
+    // Redraws the markers so the popups pick up the saved state
+    filterAndRenderMarkers();
+  } catch (error) {
+    console.error("Error loading count of saved locations:", error);
+  }
+}
+
 // Approved user suggestions. Separate so a problem here can't break the other pins.
 async function loadCommunitySpots() {
   try {
@@ -167,6 +183,7 @@ function onEachFeature(feature, layer) {
 
   // Check whether the location is saved or not
   const isSaved = feature.id && savedIds.has(feature.id);
+  const count = feature.id ? (saveCounts[feature.id] || 0) : null;
 
   // description and owner only exist on contributor spots, so they only show for those.
   layer.bindPopup(`
@@ -176,8 +193,10 @@ function onEachFeature(feature, layer) {
             ${props.opening_hours ? `<p style="margin: 0 0 5px 0; font-size: 12px;"><b>Hours:</b> ${escapeHtml(props.opening_hours)}</p>` : ""}
             ${props.description ? `<p style="margin: 0 0 5px 0; font-size: 12px;">${escapeHtml(props.description)}</p>` : ""}
             ${props.owner ? `<p style="margin: 0 0 5px 0; font-size: 12px;"><b>Added by:</b> ${escapeHtml(props.owner)}</p>` : ""}
-            ${props.saves !== undefined ? `<p style="margin: 0 0 5px; font-size: 12px;"><b>Saved by:</b> ${props.saves} ${props.saves === 1 ? 'person' : 'people'}</p>` : ""}
-            <a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer" style="color: #0078A8;">
+
+            ${count !== null ? `<p style="margin: 0 0 5px; fonts-size: 12px;"><b>Saved by:</b> ${count} ${count === 1 ? 'person' : 'people'}` : ""}
+
+            <a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer" style="color: #0078A8; display: block;">
                 Open in Google Maps ↗
             </a>
             ${
@@ -195,6 +214,7 @@ loadAllData();
 loadSpots();
 loadSavedIds();
 loadCommunitySpots();
+loadSavedCounts();
 
 //filter function and load edits
 function filterAndRenderMarkers() {
@@ -288,6 +308,9 @@ document.addEventListener("click", async function (event) {
   if (response.ok) {
     const result = await response.text();
     savedIds.add(btn.dataset.spotId);
+    if(result === "saved"){
+      saveCounts[btn.dataset.spotId] = (saveCounts[btn.dataset.spotId] || 0) +1;
+    }
 
     btn.textContent = "Saved ✓";
     btn.disabled = true;
