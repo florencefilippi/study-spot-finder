@@ -132,8 +132,9 @@ public class ContributorSpotController {
 
     String address = form.getAddress().trim();
     boolean addressChanged = !address.equalsIgnoreCase(spot.getAddress());
-
-    if (addressChanged || spot.getLatitude() == null || spot.getLongitude() == null) {
+    boolean coordinatesMissing = spot.getLatitude() == 0.0 && spot.getLongitude() == 0.0;
+        
+    if (addressChanged || coordinatesMissing) {
             GeocodingService.Coordinates coords = geocodingService.geocode(address)
                     .orElseThrow(() -> new IllegalArgumentException(
                             "Could not find coordinates for address: " + address));
