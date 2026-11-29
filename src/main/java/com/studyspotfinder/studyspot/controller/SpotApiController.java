@@ -10,14 +10,17 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.studyspotfinder.studyspot.model.Spot;
 import com.studyspotfinder.studyspot.repository.SpotRepository;
+import com.studyspotfinder.studyspot.repository.SavedSpotRepository;
 
 @RestController
 public class SpotApiController {
 
+    private final SavedSpotRepository savedSpotRepository;
     private final SpotRepository spots;
 
-    public SpotApiController(SpotRepository spots) {
+    public SpotApiController(SpotRepository spots, SavedSpotRepository savedSpotRepository) {
         this.spots = spots;
+        this.savedSpotRepository = savedSpotRepository;
     }
 
     @GetMapping("/api/spots")
@@ -35,6 +38,7 @@ public class SpotApiController {
             props.put("description", s.getDescription());
             props.put("opening_hours", s.getOpeningHours());
             props.put("owner", s.getOwnerUsername());
+            props.put("saves", savedSpotRepository.countBySpotId("spot/" + s.getId()));
 
             Map<String, Object> feature = new LinkedHashMap<>();
             feature.put("type", "Feature");
