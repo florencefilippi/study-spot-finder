@@ -111,12 +111,23 @@ public class ContributorSpotController {
     }
 
     private void copyInto(SpotForm form, Spot spot) {
-        spot.setName(form.getName().trim());
-        spot.setType(form.getType());
-        spot.setLatitude(form.getLatitude());
-        spot.setLongitude(form.getLongitude());
-        spot.setDescription(form.getDescription());
-        spot.setOpeningHours(form.getOpeningHours());
+    spot.setName(form.getName().trim());
+    spot.setType(form.getType());
+    spot.setDescription(form.getDescription());
+    spot.setOpeningHours(form.getOpeningHours());
+
+    String address = form.getAddress().trim();
+    boolean addressChanged = !address.equalsIgnoreCase(spot.getAddress());
+
+    if (addressChanged || spot.getLatitude() == null || spot.getLongitude() == null) {
+            GeocodingService.Coordinates coords = geocodingService.geocode(address)
+                    .orElseThrow(() -> new IllegalArgumentException(
+                            "Could not find coordinates for address: " + address));
+    
+            spot.setAddress(address);
+            spot.setLatitude(coords.lat());
+            spot.setLongitude(coords.lon());
+        }
     }
 
     private void showForm(Model model, SpotForm form, String action, String heading) {
