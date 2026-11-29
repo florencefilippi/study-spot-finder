@@ -1,9 +1,11 @@
 package com.studyspotfinder.studyspot.controller;
-import com.studyspotfinder.studyspot.model.BusinessRequest;                   
-import com.studyspotfinder.studyspot.model.BusinessRequestStatus;              
+import com.studyspotfinder.studyspot.model.BusinessRequest;
+import com.studyspotfinder.studyspot.model.BusinessRequestStatus;
 import com.studyspotfinder.studyspot.model.Suggestion;
 import com.studyspotfinder.studyspot.model.SuggestionStatus;
-import com.studyspotfinder.studyspot.repository.BusinessRequestRepository;    
+import com.studyspotfinder.studyspot.repository.BusinessRequestRepository;
+import com.studyspotfinder.studyspot.repository.ReviewRepository;              
+import com.studyspotfinder.studyspot.repository.SpotRepository;                
 import com.studyspotfinder.studyspot.repository.SuggestionRepository;
 
 import java.time.ZoneId;
@@ -14,6 +16,7 @@ import com.studyspotfinder.studyspot.repository.ProfileRepository;
 import com.studyspotfinder.studyspot.repository.UserRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;             
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -34,18 +37,24 @@ public class AdminController {
     private final UserRepository userRepository;
     private final ProfileRepository profileRepository;
     private final SuggestionRepository suggestionRepository;
-    private final BusinessRequestRepository businessRequestRepository;  
+    private final BusinessRequestRepository businessRequestRepository;
+    private final ReviewRepository reviewRepository;   
+    private final SpotRepository spotRepository;       
 
     private static final DateTimeFormatter DATE_FORMAT =
             DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH).withZone(ZoneId.of("America/Vancouver"));
 
     public AdminController(UserRepository userRepository, ProfileRepository profileRepository,
                            SuggestionRepository suggestionRepository,
-                           BusinessRequestRepository businessRequestRepository) {   
+                           BusinessRequestRepository businessRequestRepository,
+                           ReviewRepository reviewRepository,     
+                           SpotRepository spotRepository) {        
         this.userRepository = userRepository;
         this.profileRepository = profileRepository;
         this.suggestionRepository = suggestionRepository;
-        this.businessRequestRepository = businessRequestRepository;   
+        this.businessRequestRepository = businessRequestRepository;
+        this.reviewRepository = reviewRepository;   
+        this.spotRepository = spotRepository;       
     }
 
     @GetMapping("/users")
@@ -76,6 +85,7 @@ public class AdminController {
         return "redirect:/admin/users";
     }
 
+    @Transactional   
     @PostMapping("/users/{id}/delete")
     public String deleteUser(@PathVariable Long id,
                          Principal principal,
@@ -93,8 +103,11 @@ public class AdminController {
             return "redirect:/admin/users";
         }
 
+        reviewRepository.deleteByAuthor(user);
+        spotRepository.deleteByOwnerUsername(user.getUsername());
         profileRepository.findByUser(user).ifPresent(profileRepository::delete);
         userRepository.delete(user);
+
         redirect.addFlashAttribute("success", "Deleted user " + user.getUsername() + ".");
         return "redirect:/admin/users";
     }
