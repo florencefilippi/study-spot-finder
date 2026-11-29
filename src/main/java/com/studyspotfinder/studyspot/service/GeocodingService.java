@@ -32,7 +32,7 @@ public class GeocodingService {
             return Optional.empty();
         }
 
-        JsonNode body = restClient.get()
+        String responseBody = restClient.get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/v1/geocode/search")
                         .queryParam("text", address.trim())
@@ -43,7 +43,7 @@ public class GeocodingService {
                 .retrieve()
                 .body(String.class);
 
-        if (body == null) {
+        if (responseBody == null || responseBody.isBlank()) {
             return Optional.empty();
         }
 
