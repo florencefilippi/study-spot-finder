@@ -30,7 +30,7 @@ public class ContributorSpotController {
             "Indoor Seating", "Technical Seating", "Social Lounge");
 
     private final SpotRepository spots;
-    private final GeocodingService spots;
+    private final GeocodingService geocodingService;
 
     public ContributorSpotController(SpotRepository spots, GeocodingService geocodingService) {
         this.spots = spots;
