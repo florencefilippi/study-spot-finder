@@ -21,6 +21,8 @@ public class Spot {
     @Column(nullable = false)
     private String type;
 
+    private String address;
+    
     private double latitude;
     private double longitude;
 
@@ -44,6 +46,8 @@ public class Spot {
     public void setName(String name) { this.name = name; }
     public String getType() { return type; }
     public void setType(String type) { this.type = type; }
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
     public double getLatitude() { return latitude; }
     public void setLatitude(double latitude) { this.latitude = latitude; }
     public double getLongitude() { return longitude; }
