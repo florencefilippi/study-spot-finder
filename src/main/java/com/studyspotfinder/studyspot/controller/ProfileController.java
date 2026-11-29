@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.studyspotfinder.studyspot.repository.BusinessRequestRepository;   
 import com.studyspotfinder.studyspot.repository.ProfileRepository;
 import com.studyspotfinder.studyspot.repository.UserRepository;
 import com.studyspotfinder.studyspot.model.Profile;
@@ -19,11 +20,14 @@ public class ProfileController {
 
     private final UserRepository userRepository;
     private final ProfileRepository profileRepository;
+    private final BusinessRequestRepository businessRequestRepository;  
 
-    // Constructor that assigns the UserRepository and ProfileRepository together
-    public ProfileController(UserRepository userRepository, ProfileRepository profileRepository){
+    // Constructor that assigns the repositories together
+    public ProfileController(UserRepository userRepository, ProfileRepository profileRepository,
+                             BusinessRequestRepository businessRequestRepository){   
         this.userRepository = userRepository;
         this.profileRepository = profileRepository;
+        this.businessRequestRepository = businessRequestRepository;   
     }
 
     // Helper function that returns which users are logged-in
@@ -44,6 +48,9 @@ public class ProfileController {
 
         model.addAttribute("profile", profile);
         model.addAttribute("firstTime", firstTime);
+
+        model.addAttribute("businessRequest",
+                businessRequestRepository.findFirstByUsernameOrderByCreatedAtDesc(loggedinUser.getUsername()).orElse(null));
 
         return "profile";
     }

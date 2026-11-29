@@ -7,6 +7,22 @@
     <main>
       <div class="card">
         <h1>Profile</h1>
+        <div th:if="${businessRequest != null}">
+          <p th:if="${businessRequest.status.name() == 'PENDING'}">
+            Your business account request for <strong th:text="${businessRequest.businessName}"></strong>
+            is <span class="status status-pending">Pending</span> admin review.
+          </p>
+          <p th:if="${businessRequest.status.name() == 'APPROVED'}" sec:authorize="!hasRole('CONTRIBUTOR')">
+            Your business account for <strong th:text="${businessRequest.businessName}"></strong>
+            was <span class="status status-approved">Approved</span>!
+            Log out and back in to start adding listings.
+          </p>
+          <p th:if="${businessRequest.status.name() == 'REJECTED'}">
+            Your business account request was <span class="status status-rejected">Rejected</span>.
+            <span th:if="${businessRequest.rejectionReason != null}"
+                  th:text="|Reason: ${businessRequest.rejectionReason}|"></span>
+          </p>
+        </div>
         <p class="success" th:if="${param.saved}">
           Profile saved successfully!
         </p>

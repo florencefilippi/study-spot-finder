@@ -1,7 +1,9 @@
 package com.studyspotfinder.studyspot.controller;
 
+import com.studyspotfinder.studyspot.model.BusinessRequest;                    
 import com.studyspotfinder.studyspot.model.Role;
 import com.studyspotfinder.studyspot.model.User;
+import com.studyspotfinder.studyspot.repository.BusinessRequestRepository;  
 import com.studyspotfinder.studyspot.repository.UserRepository;
 import com.studyspotfinder.studyspot.service.CustomUserDetailService;
 
@@ -28,12 +30,16 @@ public class SignupController {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final CustomUserDetailService userDetailService;
+    private final BusinessRequestRepository businessRequestRepository; 
     private final SecurityContextRepository securityContextRepository = new HttpSessionSecurityContextRepository();
 
-    public SignupController(UserRepository userRepository, PasswordEncoder passwordEncoder, CustomUserDetailService userDetailService) {
+    public SignupController(UserRepository userRepository, PasswordEncoder passwordEncoder,
+                            CustomUserDetailService userDetailService,
+                            BusinessRequestRepository businessRequestRepository) {   
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.userDetailService = userDetailService;
+        this.businessRequestRepository = businessRequestRepository;  
     }
 
     // When a user signs-up, we need to manually log them in (no need to separately login after 
@@ -59,12 +65,23 @@ public class SignupController {
     public String signup(@RequestParam String username,
                          @RequestParam String password,
                          @RequestParam String confirmPassword,
-                         @RequestParam String role,
+                         @RequestParam(defaultValue = "USER") String role,
+                         @RequestParam(defaultValue = "") String businessName,      
+                         @RequestParam(defaultValue = "") String businessAddress,  
+                         @RequestParam(defaultValue = "") String businessContact,  
                          Model model,
-                        HttpServletRequest request, 
-                    HttpServletResponse response) {
+                         HttpServletRequest request, 
+                         HttpServletResponse response) {
 
         username = username.trim();
+        businessName = businessName.trim();
+        businessAddress = businessAddress.trim();
+        businessContact = businessContact.trim();
+
+        model.addAttribute("role", role);
+        model.addAttribute("businessName", businessName);
+        model.addAttribute("businessAddress", businessAddress);
+        model.addAttribute("businessContact", businessContact);
 
         if (username.isEmpty() || password.isEmpty()) {
             return error(model, username, "Please fill in all fields.");
@@ -83,10 +100,22 @@ public class SignupController {
             return error(model, username, "Invalid Role");
         }
 
-        Role roleType = Role.valueOf(role);
-        
+        boolean wantsBusiness = role.equals("CONTRIBUTOR");
+        if (wantsBusiness) {
+            if (businessName.isEmpty() || businessAddress.isEmpty() || businessContact.isEmpty()) {
+                return error(model, username, "Please fill in your business name, address, and website or email.");
+            }
+            if (businessName.length() > 100 || businessAddress.length() > 200 || businessContact.length() > 200) {
+                return error(model, username, "Business details are too long.");
+            }
+        }
 
-        userRepository.save(new User(username, passwordEncoder.encode(password), roleType));
+        userRepository.save(new User(username, passwordEncoder.encode(password), Role.USER));
+
+        if (wantsBusiness) {  
+            businessRequestRepository.save(
+                    new BusinessRequest(username, businessName, businessAddress, businessContact));
+        }
 
         // Automatically log in the user after a successful sign-up
         loginAutomatically(username, request, response);
