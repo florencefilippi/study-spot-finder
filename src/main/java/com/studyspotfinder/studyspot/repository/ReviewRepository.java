@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import com.studyspotfinder.studyspot.model.Review;
+import com.studyspotfinder.studyspot.model.User;
 
 public interface ReviewRepository extends JpaRepository<Review, Long>{
     
@@ -26,4 +27,6 @@ public interface ReviewRepository extends JpaRepository<Review, Long>{
 
     // how many reviews at this location have rating
     long countByLocationIdAndRatingIsNotNull(String locationId);
+    // delete every review a user wrote (used when an admin deletes the user)
+    void deleteByAuthor(User author);
 }
