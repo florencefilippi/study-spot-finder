@@ -15,9 +15,19 @@
             </p>
 
             <p th:if="${location.description != null}">
-                <strong>Description:</strong> <span th:text="${location.description}">A spot with great coffee.</span>
-            </p>            
-        
+                <strong>Description:</strong>
+                <span th:text="${location.description}">A spot with great coffee.</span>
+            </p>
+
+            <!-- ratings average -->
+            <p th:if="${averageRating != null}">
+                <strong>Average rating:</strong>
+                <span th:text="${#numbers.formatDecimal(averageRating, 1, 1)}">4.5</span> / 5
+                <span th:text="|(${ratingCount} ${ratingCount == 1 ? 'rating' : 'ratings'})|">(2 ratings)</span>
+            </p>
+            <p th:if="${averageRating == null}">
+                <strong>Average rating:</strong> No ratings yet.
+            </p>
 
             <!-- Staus messages -->
             <p class="success" th:if="${success}" th:text="${success}"></p>

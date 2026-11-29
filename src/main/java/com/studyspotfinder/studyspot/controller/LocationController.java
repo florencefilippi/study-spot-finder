@@ -133,6 +133,8 @@ public class LocationController {
         model.addAttribute("location", location);
         model.addAttribute("reviews", reviewService.getReviewsForLocation(location.id(), username));
         model.addAttribute("alreadyReviewed", reviewService.hasReviewed(username, location.id()));
+        model.addAttribute("averageRating", reviewService.getAverageRating(location.id()));
+        model.addAttribute("ratingCount", reviewService.countRatings(location.id()));
         model.addAttribute("maxLength", Review.MAX_TEXT_LENGTH);
         return "location-details";
     }

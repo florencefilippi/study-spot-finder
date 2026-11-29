@@ -53,6 +53,15 @@ public class ReviewService {
         return reviewRepository.existsByAuthor_UsernameAndLocationId(username, locationId);
     }
 
+    // null if no reviews
+    public Double getAverageRating(String locationId) {
+        return reviewRepository.findAverageRating(locationId);
+    }
+
+    public long countRatings(String locationId) {
+        return reviewRepository.countByLocationIdAndRatingIsNotNull(locationId);
+    }
+
     // username always comes from the logged in user
     public Review addReview(String locationId, String username, String rawText, Integer rating) {
         // location must exist
