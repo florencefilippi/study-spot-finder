@@ -29,4 +29,7 @@ public interface ReviewRepository extends JpaRepository<Review, Long>{
     long countByLocationIdAndRatingIsNotNull(String locationId);
     // delete every review a user wrote (used when an admin deletes the user)
     void deleteByAuthor(User author);
+
+    // delete every review on one location for when a contributor spot is deleted
+    void deleteByLocationId(String locationId);
 }

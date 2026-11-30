@@ -134,6 +134,13 @@ public class ReviewService {
         return review.getLocationId();
     }
 
+    // deletes every review on one location
+    // used when contributor spot is deleted
+    @Transactional
+    public void deleteReviewsForLocation(String locationId) {
+        reviewRepository.deleteByLocationId(locationId);
+    }
+
     // helper to map into ReviewView
     private ReviewView toView(Review review, String currentUsername) {
         String authorName = review.getAuthor().getUsername();

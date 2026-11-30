@@ -21,6 +21,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import com.studyspotfinder.studyspot.model.Role;
+import com.studyspotfinder.studyspot.model.Spot;
 import com.studyspotfinder.studyspot.model.User;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -104,6 +105,12 @@ public class AdminController {
         }
 
         reviewRepository.deleteByAuthor(user);
+
+        // reviews other people wrote on this users spots before spots are deleted
+        for (Spot spot : spotRepository.findByOwnerUsername(user.getUsername())) {
+            reviewRepository.deleteByLocationId(spot.getLocationId());
+        }
+
         spotRepository.deleteByOwnerUsername(user.getUsername());
         profileRepository.findByUser(user).ifPresent(profileRepository::delete);
         userRepository.delete(user);
