@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Business Requests')}"></head>
+<body>
+  <div th:replace="~{fragments :: navbar}"></div>
+
+  <main>
+    <div class="card">
+      <h1>Business Account Requests</h1>
+
+      <p class="success" th:if="${success}" th:text="${success}"></p>
+      <p class="error" th:if="${error}" th:text="${error}"></p>
+
+      <p th:if="${#lists.isEmpty(requests)}">No business requests waiting for review.</p>
+
+      <article class="suggestion-item" th:each="r : ${requests}">
+        <h2 th:text="${r.businessName}">Business name</h2>
+        <p class="hint"
+           th:text="|Requested by ${r.username} on ${dateFormat.format(r.createdAt)}|">Requested by</p>
+        <p><strong>Address:</strong> <span th:text="${r.businessAddress}"></span></p>
+        <p><strong>Website / email:</strong> <span th:text="${r.businessContact}"></span></p>
+
+        <div class="admin-actions">
+          <form th:action="@{/admin/business-requests/{id}/approve(id=${r.id})}" method="post" class="inline-form">
+            <button type="submit" class="btn btn-small">Approve</button>
+          </form>
+
+          <form th:action="@{/admin/business-requests/{id}/reject(id=${r.id})}" method="post" class="inline-form">
+            <input type="text" name="reason" maxlength="500" placeholder="Reason (optional, shown to the user)">
+            <button type="submit" class="btn btn-small btn-danger">Reject</button>
+          </form>
+        </div>
+      </article>
+
+      <p><a th:href="@{/admin}">Back to admin dashboard</a></p>
+    </div>
+  </main>
+
+  <div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

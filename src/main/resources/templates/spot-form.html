@@ -21,13 +21,9 @@
         </select>
         <p class="error" th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></p>
 
-        <label for="latitude">Latitude (for example 49.2781):</label>
-        <input type="text" id="latitude" th:field="*{latitude}">
-        <p class="error" th:if="${#fields.hasErrors('latitude')}" th:errors="*{latitude}"></p>
-
-        <label for="longitude">Longitude (for example -122.9199):</label>
-        <input type="text" id="longitude" th:field="*{longitude}">
-        <p class="error" th:if="${#fields.hasErrors('longitude')}" th:errors="*{longitude}"></p>
+        <label for="address">Address (for example 8888 University Dr, Burnaby, BC):</label>
+        <input type="text" id="address" th:field="*{address}">
+        <p class="error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></p>
 
         <label for="openingHours">Opening hours (optional):</label>
         <input type="text" id="openingHours" th:field="*{openingHours}">

@@ -33,27 +33,37 @@ public class LocationController {
     }
 
     @GetMapping("/locations/details")
-    public String locationDetails(@RequestParam(required = false) String id, Model model, Principal principal) {
+    public String locationDetails(
+        @RequestParam(required = false) String id, 
+        Model model, 
+        Principal principal
+    ) {
         LocationSummary location = locationLookup.findById(id).orElseThrow(() -> new LocationNotFoundException(id));
 
         return showDetails(location, principal.getName(), model);
     }
 
     @PostMapping("/locations/reviews")
-    public String addReview(@RequestParam(required = false) String locationId, 
-                                        @RequestParam(defaultValue = "") 
-                                        String text, Principal principal, Model model, RedirectAttributes redirectAttributes) {
+    public String addReview(
+        @RequestParam(required = false) String locationId, 
+        @RequestParam(defaultValue = "") String text, 
+        @RequestParam (required = false) Integer rating,
+        Principal principal, 
+        Model model, 
+        RedirectAttributes redirectAttributes
+    ) {
         // author is the logged in user
         String username = principal.getName();
 
         try {
-            reviewService.addReview(locationId, username, text);
+            reviewService.addReview(locationId, username, text, rating);
         } catch (ReviewValidationException e) {
             // show same page again with the error
             // keeps what was typed
             LocationSummary location = locationLookup.findById(locationId).orElseThrow(() -> new LocationNotFoundException(locationId));
             model.addAttribute("error", e.getMessage());
             model.addAttribute("text", text);
+            model.addAttribute("rating", rating);
             return showDetails(location, username, model);
         }
         // locationNotFOundException is not caught here
@@ -81,7 +91,7 @@ public class LocationController {
         // throws 404 or 403 if review is missing or not yours
         Review review = reviewService.findOwnedReview(id, principal.getName());
 
-        showEditForm(review, review.getText(), model);
+        showEditForm(review, review.getText(), review.getRating(), model);
 
         return "review-form";
     }
@@ -90,6 +100,7 @@ public class LocationController {
     public String updateReview(
         @PathVariable Long id,
         @RequestParam(defaultValue = "") String text,
+        @RequestParam(required = false) Integer rating,
         Principal principal,
         Model model,
         RedirectAttributes redirectAttributes
@@ -97,7 +108,7 @@ public class LocationController {
         String username = principal.getName();
 
         try {
-            Review review = reviewService.updateReview(id, username, text);
+            Review review = reviewService.updateReview(id, username, text, rating);
 
             redirectAttributes.addAttribute("id", review.getLocationId());
             redirectAttributes.addFlashAttribute("success", "Review updated.");
@@ -109,7 +120,7 @@ public class LocationController {
             Review review = reviewService.findOwnedReview(id, username);
 
             model.addAttribute("error", e.getMessage());
-            showEditForm(review, text, model);
+            showEditForm(review, text, rating, model);
 
             return "review-form";
         }
@@ -121,15 +132,18 @@ public class LocationController {
         model.addAttribute("location", location);
         model.addAttribute("reviews", reviewService.getReviewsForLocation(location.id(), username));
         model.addAttribute("alreadyReviewed", reviewService.hasReviewed(username, location.id()));
+        model.addAttribute("averageRating", reviewService.getAverageRating(location.id()));
+        model.addAttribute("ratingCount", reviewService.countRatings(location.id()));
         model.addAttribute("maxLength", Review.MAX_TEXT_LENGTH);
         return "location-details";
     }
 
     // everything edit page needs
-    private void showEditForm(Review review, String text, Model model) {
+    private void showEditForm(Review review, String text, Integer rating, Model model) {
         model.addAttribute("reviewId", review.getId());
         model.addAttribute("locationId", review.getLocationId());
         model.addAttribute("text", text);
+        model.addAttribute("rating", rating);
         model.addAttribute("maxLength", Review.MAX_TEXT_LENGTH);
     }
 }

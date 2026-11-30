@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments :: head(${location.name})}"></head>
 <body>
     <!--Nav bar-->
@@ -15,9 +15,19 @@
             </p>
 
             <p th:if="${location.description != null}">
-                <strong>Description:</strong> <span th:text="${location.description}">A spot with great coffee.</span>
-            </p>            
-        
+                <strong>Description:</strong>
+                <span th:text="${location.description}">A spot with great coffee.</span>
+            </p>
+
+            <!-- ratings average -->
+            <p th:if="${averageRating != null}">
+                <strong>Average rating:</strong>
+                <span th:text="${#numbers.formatDecimal(averageRating, 1, 1)}">4.5</span> / 5
+                <span th:text="|(${ratingCount} ${ratingCount == 1 ? 'rating' : 'ratings'})|">(2 ratings)</span>
+            </p>
+            <p th:if="${averageRating == null}">
+                <strong>Average rating:</strong> No ratings yet.
+            </p>
 
             <!-- Staus messages -->
             <p class="success" th:if="${success}" th:text="${success}"></p>
@@ -31,6 +41,17 @@
 
                 <form th:unless="${alreadyReviewed}" class="stack" th:action="@{/locations/reviews}" method="post">
                     <input type="hidden" name="locationId" th:value="${location.id}">
+
+                    <!-- star ratings -->
+                    <label for="rating">Your rating</label>
+                    <select id="rating" name="rating" required>
+                        <option value="">Choose a rating</option>
+                        <option value="5" th:selected="${rating == 5}">5 stars</option>
+                        <option value="4" th:selected="${rating == 4}">4 stars</option>
+                        <option value="3" th:selected="${rating == 3}">3 stars</option>
+                        <option value="2" th:selected="${rating == 2}">2 stars</option>
+                        <option value="1" th:selected="${rating == 1}">1 star</option>
+                    </select>
 
                     <label for="text">Your review</label>
                     <textarea id="text" name="text" rows="5" required
@@ -53,6 +74,14 @@
                         <strong th:text="${review.author}">username</strong> · 
                         <span th:text="${review.postedOn}">date</span>
                     </p>
+
+                    <!-- star ratings -->
+                    <p class="review-rating" th:if="${review.rating != null}">
+                        <span aria-hidden="true"
+                              th:text="${#strings.repeat('★', review.rating) + #strings.repeat('☆', 5 - review.rating)}">★★★★☆</span>
+                        <span th:text="|(${review.rating}/5)|">(4/5)</span>
+                    </p>
+
                     <p class="review-text" th:text="${review.text}">review text</p>
 
                     <!-- only on the logged in users own review -->
@@ -61,6 +90,14 @@
 
                         <form th:action="@{/locations/reviews/{id}/delete(id=${review.id})}" method="post"
                               onsubmit="return confirm('Delete your review? This cannot be undone.');">
+                            <button type="submit" class="btn btn-small btn-danger">Delete</button>
+                        </form>
+                    </div>
+
+                    <!-- admins can delete anyone elses review the server only allows /admin/** for admin -->
+                    <div class="inline-form" th:if="${!review.mine}" sec:authorize="hasRole('ADMIN')">
+                        <form th:action="@{/admin/reviews/{id}/delete(id=${review.id})}" method="post"
+                              onsubmit="return confirm('Delete this review? This cannot be undone.');">
                             <button type="submit" class="btn btn-small btn-danger">Delete</button>
                         </form>
                     </div>

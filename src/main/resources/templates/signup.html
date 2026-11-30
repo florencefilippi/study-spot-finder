@@ -18,13 +18,29 @@
         <label for="confirmPassword">Confirm Password:</label>
         <input type="password" id="confirmPassword" name="confirmPassword" required>
 
-        <p>User or Contributor?</p>
+        <p>Account type:</p>
         <label>
-          <input type="radio" name="role" value="USER" checked>User
+          <input type="radio" name="role" value="USER"
+                 th:checked="${role == null or role == 'USER'}"> Student
         </label>
         <label>
-          <input type="radio" name="role" value="CONTRIBUTOR">Contributor
+          <input type="radio" name="role" value="CONTRIBUTOR"
+                 th:checked="${role == 'CONTRIBUTOR'}"> Business owner
         </label>
+
+        <div id="businessFields">
+          <p class="hint">An admin will verify your business before you can add listings.
+             You can use the site as a student in the meantime.</p>
+
+          <label for="businessName">Business name:</label>
+          <input type="text" id="businessName" name="businessName" maxlength="100" th:value="${businessName}">
+
+          <label for="businessAddress">Business address:</label>
+          <input type="text" id="businessAddress" name="businessAddress" maxlength="200" th:value="${businessAddress}">
+
+          <label for="businessContact">Website or contact email:</label>
+          <input type="text" id="businessContact" name="businessContact" maxlength="200" th:value="${businessContact}">
+        </div>
 
         <button class="btn" type="submit">Sign Up</button>
       </form>
@@ -32,5 +48,15 @@
       <p>Already have an account? <a th:href="@{/login}">Log in</a></p>
     </div>
   </main>
+
+  <script>
+    const businessFields = document.getElementById('businessFields');
+    function updateBusinessFields() {
+      const isBusiness = document.querySelector('input[name="role"]:checked').value === 'CONTRIBUTOR';
+      businessFields.style.display = isBusiness ? 'block' : 'none';
+    }
+    document.querySelectorAll('input[name="role"]').forEach(r => r.addEventListener('change', updateBusinessFields));
+    updateBusinessFields();
+  </script>
 </body>
 </html>
