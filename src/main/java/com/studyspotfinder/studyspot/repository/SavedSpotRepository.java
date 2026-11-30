@@ -13,4 +13,7 @@ public interface SavedSpotRepository extends JpaRepository<SavedSpot, Long>{
 
     // delete every spot a user saved when admin deletes the user
     void deleteByUser(User user);
+
+    // delete every save of one location when contributor spot is deleted
+    void deleteBySpotId(String spotId);
 }

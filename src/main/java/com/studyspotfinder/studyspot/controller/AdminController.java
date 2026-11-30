@@ -116,6 +116,7 @@ public class AdminController {
         // reviews other people wrote on this users spots before spots are deleted
         for (Spot spot : spotRepository.findByOwnerUsername(user.getUsername())) {
             reviewRepository.deleteByLocationId(spot.getLocationId());
+            savedSpotRepository.deleteBySpotId(spot.getLocationId());
         }
 
         spotRepository.deleteByOwnerUsername(user.getUsername());

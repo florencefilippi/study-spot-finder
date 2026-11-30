@@ -18,6 +18,7 @@ import com.studyspotfinder.studyspot.model.Review;
 import com.studyspotfinder.studyspot.model.ReviewService;
 import com.studyspotfinder.studyspot.model.Spot;
 import com.studyspotfinder.studyspot.model.SpotForm;
+import com.studyspotfinder.studyspot.repository.SavedSpotRepository;
 import com.studyspotfinder.studyspot.repository.SpotRepository;
 import com.studyspotfinder.studyspot.service.GeocodingService;
 
@@ -35,11 +36,18 @@ public class ContributorSpotController {
     private final SpotRepository spots;
     private final GeocodingService geocodingService;
     private final ReviewService reviewService;
+    private final SavedSpotRepository savedSpotRepository;
 
-    public ContributorSpotController(SpotRepository spots, GeocodingService geocodingService, ReviewService reviewService) {
+    public ContributorSpotController(
+        SpotRepository spots,
+        GeocodingService geocodingService,
+        ReviewService reviewService,
+        SavedSpotRepository savedSpotRepository
+    ) {
         this.spots = spots;
         this.geocodingService = geocodingService;
         this.reviewService = reviewService;
+        this.savedSpotRepository = savedSpotRepository;
     }
 
     @GetMapping
@@ -114,6 +122,7 @@ public class ContributorSpotController {
 
         // reviews store spot id as text so database wont remove them
         reviewService.deleteReviewsForLocation(spot.getLocationId());
+        savedSpotRepository.deleteBySpotId(spot.getLocationId());
 
         spots.delete(spot);
         return "redirect:/contributor/spots";
