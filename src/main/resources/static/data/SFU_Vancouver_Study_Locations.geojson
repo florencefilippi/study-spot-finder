@@ -1,0 +1,269 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "sfu-van/belzberg-library-main-floor",
+      "properties": {
+        "name": "Belzberg Library — Main Floor",
+        "type": "Library / Group Study",
+        "description": "Quiet study area; computers and printers available.",
+        "tags": "quiet individual study",
+        "campus": "Vancouver",
+        "building": "Harbour Centre",
+        "level": "First floor",
+        "room": "HC 1000",
+        "source": "https://www.sfu.ca/vancouver/students/study-spaces.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.11218,
+          49.284858
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-van/yosef-wosk-student-learning-commons",
+      "properties": {
+        "name": "Yosef Wosk Student Learning Commons",
+        "type": "Academic & Social Lounge",
+        "description": "Open tables and seating for individual or group study.",
+        "tags": "group or individual study",
+        "campus": "Vancouver",
+        "building": "Harbour Centre",
+        "level": "First floor",
+        "room": "HC 1002",
+        "source": "https://www.sfu.ca/vancouver/students/study-spaces.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.112029,
+          49.284831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-van/belzberg-library-mezzanine-study-area",
+      "properties": {
+        "name": "Belzberg Library — Mezzanine Study Area",
+        "type": "Library / Group Study",
+        "description": "Quiet individual study space.",
+        "tags": "quiet individual study",
+        "campus": "Vancouver",
+        "building": "Harbour Centre",
+        "level": "First floor / mezzanine",
+        "room": "HC 1060",
+        "source": "https://www.sfu.ca/vancouver/students/study-spaces.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.111918,
+          49.284759
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-van/harbour-centre-lounge",
+      "properties": {
+        "name": "Harbour Centre Lounge",
+        "type": "Indoor Seating",
+        "description": "Open individual seating.",
+        "tags": "lounge / individual seating",
+        "campus": "Vancouver",
+        "building": "Harbour Centre",
+        "level": "First floor",
+        "room": "HC 1305",
+        "source": "https://www.sfu.ca/vancouver/students/study-spaces.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.111877,
+          49.28466
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-van/first-peoples-gathering-place",
+      "properties": {
+        "name": "First Peoples' Gathering Place",
+        "type": "Indoor Seating / Social Lounge",
+        "description": "Open study tables.",
+        "tags": "group or individual study",
+        "campus": "Vancouver",
+        "building": "Harbour Centre",
+        "level": "First floor",
+        "room": "HC 1540",
+        "source": "https://www.sfu.ca/vancouver/students/study-spaces.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.111918,
+          49.284561
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-van/study-lounge-near-hc-1600-1700",
+      "properties": {
+        "name": "Study Lounge near HC 1600/1700",
+        "type": "Indoor Seating / Social Lounge",
+        "description": "Open tables and whiteboards with markers.",
+        "tags": "group study",
+        "campus": "Vancouver",
+        "building": "Harbour Centre",
+        "level": "First floor",
+        "room": "Near HC 1600/1700",
+        "source": "https://www.sfu.ca/vancouver/students/study-spaces.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.112029,
+          49.284489
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-van/study-lounge-near-hc-2250",
+      "properties": {
+        "name": "Study Lounge near HC 2250",
+        "type": "Academic & Study Space",
+        "description": "Open study tables and individual seating.",
+        "tags": "group or individual study",
+        "campus": "Vancouver",
+        "building": "Harbour Centre",
+        "level": "Second floor",
+        "room": "Near HC 2250",
+        "source": "https://www.sfu.ca/vancouver/students/study-spaces.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.11218,
+          49.284462
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-van/study-lounge-near-hc-2290",
+      "properties": {
+        "name": "Study Lounge near HC 2290",
+        "type": "Academic & Study Space",
+        "description": "Open study tables and individual seating.",
+        "tags": "group or individual study",
+        "campus": "Vancouver",
+        "building": "Harbour Centre",
+        "level": "Second floor",
+        "room": "Near HC 2290",
+        "source": "https://www.sfu.ca/vancouver/students/study-spaces.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.112331,
+          49.284489
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-van/study-lounge-near-hc-2800",
+      "properties": {
+        "name": "Study Lounge near HC 2800",
+        "type": "Academic & Study Space",
+        "description": "Open group study table.",
+        "tags": "group study",
+        "campus": "Vancouver",
+        "building": "Harbour Centre",
+        "level": "Second floor",
+        "room": "Near HC 2800",
+        "source": "https://www.sfu.ca/vancouver/students/study-spaces.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.112442,
+          49.284561
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-van/study-lounge",
+      "properties": {
+        "name": "Study Lounge",
+        "type": "Academic & Study Space",
+        "description": "Quiet individual study tables and seating.",
+        "tags": "quiet individual study",
+        "campus": "Vancouver",
+        "building": "Harbour Centre",
+        "level": "Third floor",
+        "room": "HC 3010",
+        "source": "https://www.sfu.ca/vancouver/students/study-spaces.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.112483,
+          49.28466
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-van/graduate-research-commons",
+      "properties": {
+        "name": "Graduate Research Commons",
+        "type": "Academic & Social Lounge",
+        "description": "Quiet study, cubicles, lounges and bookable group rooms; access restricted to eligible graduate students.",
+        "tags": "graduate study / research",
+        "campus": "Vancouver",
+        "building": "Harbour Centre",
+        "level": "Seventh floor",
+        "room": "HC 7050",
+        "source": "https://www.sfu.ca/vancouver/students/study-spaces.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.112442,
+          49.284759
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-van/sfss-student-lounge",
+      "properties": {
+        "name": "SFSS Student Lounge",
+        "type": "Indoor Seating / Social Lounge",
+        "description": "Enclosed lounge with tables and comfortable seating; access for eligible SFU students.",
+        "tags": "student lounge / study",
+        "campus": "Vancouver",
+        "building": "Harbour Centre",
+        "level": "Seventh floor",
+        "room": "HC 7400",
+        "source": "https://www.sfu.ca/vancouver/students/study-spaces.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.112331,
+          49.284831
+        ]
+      }
+    }
+  ]
+}
