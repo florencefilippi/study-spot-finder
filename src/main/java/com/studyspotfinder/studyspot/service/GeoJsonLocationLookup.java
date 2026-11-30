@@ -111,12 +111,18 @@ public class GeoJsonLocationLookup implements LocationLookup {
             name = "Unnamed Location";
         }
 
-        return new LocationSummary(id, name, type, description);
+        return new LocationSummary(id, name, type, description, null);
     }
 
     // turn contributor spot into the same summary the GeoJSON spots use
     private LocationSummary spotToSummary(Spot spot) {
-        return new LocationSummary(spot.getLocationId(), spot.getName(), spot.getType(), spot.getDescription());
+        return new LocationSummary(
+            spot.getLocationId(),
+            spot.getName(),
+            spot.getType(),
+            spot.getDescription(),
+            spot.getOwnerUsername()
+        );
     }
 
     // Open and parse one file, and features into map, log warnings, return how many were added
