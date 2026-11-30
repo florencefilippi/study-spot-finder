@@ -38,6 +38,8 @@ public class SpotApiController {
 
             Map<String, Object> feature = new LinkedHashMap<>();
             feature.put("type", "Feature");
+            // spot/<id> so popup shows view details and reviews
+            feature.put("id", s.getLocationId());
             feature.put("geometry", geometry);
             feature.put("properties", props);
             features.add(feature);
