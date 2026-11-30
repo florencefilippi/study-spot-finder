@@ -17,7 +17,6 @@ import com.studyspotfinder.studyspot.service.LocationNotFoundException;
 import com.studyspotfinder.studyspot.service.ReviewValidationException;
 
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 
 

@@ -1,6 +1,7 @@
 package com.studyspotfinder.studyspot.controller;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -8,16 +9,22 @@ import java.util.Map;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.studyspotfinder.studyspot.model.SavedSpot;
 import com.studyspotfinder.studyspot.model.Spot;
 import com.studyspotfinder.studyspot.repository.SpotRepository;
+import com.studyspotfinder.studyspot.repository.SavedSpotRepository;
+import org.springframework.web.bind.annotation.ResponseBody;
+
 
 @RestController
 public class SpotApiController {
 
+    private final SavedSpotRepository savedSpotRepository;
     private final SpotRepository spots;
 
-    public SpotApiController(SpotRepository spots) {
+    public SpotApiController(SpotRepository spots, SavedSpotRepository savedSpotRepository) {
         this.spots = spots;
+        this.savedSpotRepository = savedSpotRepository;
     }
 
     @GetMapping("/api/spots")
@@ -38,6 +45,7 @@ public class SpotApiController {
 
             Map<String, Object> feature = new LinkedHashMap<>();
             feature.put("type", "Feature");
+            feature.put("id", "spot/" + s.getId());
             feature.put("geometry", geometry);
             feature.put("properties", props);
             features.add(feature);
@@ -48,4 +56,21 @@ public class SpotApiController {
         collection.put("features", features);
         return collection;
     }
+
+    // This mapping is used to know how many people saved each location (cafes, sfu spots and 
+    // contributor spots)
+    @GetMapping("/api/saved/counts")
+    @ResponseBody 
+    public Map<String, Long> getSaveCounts() {
+        List<SavedSpot> allSaves = savedSpotRepository.findAll();
+
+        Map<String, Long> counts = new HashMap<>();
+        for(SavedSpot s : allSaves){
+            String id = s.getSpotId();
+            counts.put(id, counts.getOrDefault(id, 0L) + 1);
+        }
+    
+        return counts;
+    }
+    
 }

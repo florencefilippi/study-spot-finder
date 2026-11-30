@@ -211,6 +211,16 @@ button.btn-danger {
 }
 button.btn-danger:hover { background: #a6192e; color: white; }
 
+/* Make the sections look seperate on the Saved page */
+.saved-item {
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-top: 12px;
+}
+.saved-item h3{
+  margin: 0 0 8px 0;
+}
 /* Status badges on My Suggestions */
 .status {
   display: inline-block;
@@ -253,4 +263,5 @@ button.btn-danger:hover { background: #a6192e; color: white; }
     /* Allows long words or unbroken text strings to wrap onto the next line */
     overflow-wrap: break-word;
     word-break: break-word;
+
 }
