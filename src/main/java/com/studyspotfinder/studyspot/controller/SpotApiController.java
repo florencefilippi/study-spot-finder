@@ -42,6 +42,7 @@ public class SpotApiController {
             props.put("description", s.getDescription());
             props.put("opening_hours", s.getOpeningHours());
             props.put("owner", s.getOwnerUsername());
+            props.put("tags", s.getTagList());
 
             Map<String, Object> feature = new LinkedHashMap<>();
             feature.put("type", "Feature");
@@ -57,8 +58,7 @@ public class SpotApiController {
         return collection;
     }
 
-    // This mapping is used to know how many people saved each location (cafes, sfu spots and 
-    // contributor spots)
+   
     @GetMapping("/api/saved/counts")
     @ResponseBody 
     public Map<String, Long> getSaveCounts() {

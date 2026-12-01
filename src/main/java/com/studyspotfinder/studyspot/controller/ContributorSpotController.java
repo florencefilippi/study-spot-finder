@@ -16,6 +16,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.studyspotfinder.studyspot.model.Spot;
 import com.studyspotfinder.studyspot.model.SpotForm;
+import com.studyspotfinder.studyspot.model.SpotTags;
 import com.studyspotfinder.studyspot.repository.SpotRepository;
 import com.studyspotfinder.studyspot.service.GeocodingService;
 
@@ -53,6 +54,7 @@ public class ContributorSpotController {
     public String create(@Valid @ModelAttribute("spotForm") SpotForm form, BindingResult result,
                          Principal principal, Model model) {
         checkType(form, result);
+        checkTags(form, result);
         if (result.hasErrors()) {
             showForm(model, form, "/contributor/spots", "Add a study spot");
             return "spot-form";
@@ -78,6 +80,7 @@ public class ContributorSpotController {
         form.setAddress(spot.getAddress());
         form.setDescription(spot.getDescription());
         form.setOpeningHours(spot.getOpeningHours());
+        form.setTags(SpotTags.toDisplay(spot.getTags()));
         showForm(model, form, "/contributor/spots/" + id, "Edit study spot");
         return "spot-form";
     }
@@ -87,6 +90,7 @@ public class ContributorSpotController {
                          BindingResult result, Principal principal, Model model) {
         Spot spot = ownedSpot(id, principal);
         checkType(form, result);
+        checkTags(form, result);
         if (result.hasErrors()) {
             showForm(model, form, "/contributor/spots/" + id, "Edit study spot");
             return "spot-form";
@@ -124,11 +128,21 @@ public class ContributorSpotController {
         }
     }
 
+    
+    private void checkTags(SpotForm form, BindingResult result) {
+        try {
+            SpotTags.normalize(form.getTags());
+        } catch (IllegalArgumentException ex) {
+            result.rejectValue("tags", "tags.invalid", ex.getMessage());
+        }
+    }
+
     private void copyInto(SpotForm form, Spot spot) {
     spot.setName(form.getName().trim());
     spot.setType(form.getType());
     spot.setDescription(form.getDescription());
     spot.setOpeningHours(form.getOpeningHours());
+    spot.setTags(SpotTags.normalize(form.getTags()));
 
     String address = form.getAddress().trim();
     boolean addressChanged = !address.equalsIgnoreCase(spot.getAddress());
