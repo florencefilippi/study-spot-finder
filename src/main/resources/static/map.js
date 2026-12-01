@@ -75,7 +75,7 @@ async function loadAllData() {
       fetch(burnabyCafeGeoJSONPath),
     ]);
 
-    if (!cafeRes.ok || !sfuRes.ok || SurreyRes || VancouverRes || burnabyCafeRes) {
+    if (!cafeRes.ok || !sfuRes.ok || !SurreyRes.ok || !VancouverRes.ok || !burnabyCafeRes.ok) {
       throw new Error("Failed to load one or more GeoJSON files.");
     }
 
