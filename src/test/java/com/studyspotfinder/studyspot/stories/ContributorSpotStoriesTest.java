@@ -252,7 +252,7 @@ class ContributorSpotStoriesTest extends StoryTestBase {
     @Test
     @DisplayName("US-15 failure: tags with symbols or HTML are rejected")
     void tagWithSymbols() throws Exception {
-        String result = page(validForm(post("/contributor/spots")).param("tags", "<script>alert(1)</script>"));
+        String result = page(validForm(post("/contributor/spots")).param("tags", "<b>hi</b>"));
         assertThat(result).contains("letters, numbers, spaces and hyphens");
         assertThat(spots.findByOwnerUsername("testcontributor")).isEmpty();
     }

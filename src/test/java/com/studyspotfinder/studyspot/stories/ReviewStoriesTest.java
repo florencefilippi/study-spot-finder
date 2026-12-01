@@ -118,9 +118,9 @@ class ReviewStoriesTest extends StoryTestBase {
     void reviewsNeedLogin() throws Exception {
         mvc.perform(post("/locations/reviews").with(csrf())
                         .param("locationId", LOCATION).param("text", "Hi").param("rating", "4"))
-                .andExpect(redirectedUrlPattern("**/login"));
+                .andExpect(redirectedUrlPattern("/login"));
         mvc.perform(get("/locations/details").param("id", LOCATION))
-                .andExpect(redirectedUrlPattern("**/login"));
+                .andExpect(redirectedUrlPattern("/login"));
     }
 
     @Test

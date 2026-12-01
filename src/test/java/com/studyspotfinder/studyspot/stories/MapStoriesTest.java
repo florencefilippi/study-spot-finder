@@ -30,7 +30,7 @@ class MapStoriesTest extends StoryTestBase {
     @Test
     @DisplayName("US-6 failure: the map needs a login")
     void mapNeedsLogin() throws Exception {
-        mvc.perform(get("/map")).andExpect(redirectedUrlPattern("**/login"));
+        mvc.perform(get("/map")).andExpect(redirectedUrlPattern("/login"));
     }
 
 
@@ -77,7 +77,7 @@ class MapStoriesTest extends StoryTestBase {
     @DisplayName("US-11 failure: the spot data needs a login")
     void apiNeedsLogin() throws Exception {
         saveSpot("testcontributor", "Study Nook");
-        mvc.perform(get("/api/spots")).andExpect(redirectedUrlPattern("**/login"));
+        mvc.perform(get("/api/spots")).andExpect(redirectedUrlPattern("/login"));
     }
 
     

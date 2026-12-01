@@ -90,6 +90,6 @@ class ProfileStoriesTest extends StoryTestBase {
     @Test
     @DisplayName("US-7 failure: the profile page needs a login")
     void profileNeedsLogin() throws Exception {
-        mvc.perform(get("/profile")).andExpect(redirectedUrlPattern("**/login"));
+        mvc.perform(get("/profile")).andExpect(redirectedUrlPattern("/login"));
     }
 }
