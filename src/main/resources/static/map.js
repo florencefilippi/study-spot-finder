@@ -176,6 +176,9 @@ function onEachFeature(feature, layer) {
   const props = feature.properties || {};
   const name = props.name || "Unnamed Location";
 
+  // turn tags to a list
+  const tags = Array.isArray(props.tags) ? props.tags : (props.tags ? [props.tags] : []);
+
   let lat, lon;
   if (feature.geometry.type === "Point") {
     lon = feature.geometry.coordinates[0];
@@ -203,9 +206,8 @@ function onEachFeature(feature, layer) {
             <h3 style="margin: 0 0 5px 0; font-size: 16px;">${escapeHtml(name)}</h3>
             ${props.type ? `<p style="margin: 0 0 3px 0; font-size: 12px;"><b>Type:</b> ${escapeHtml(props.type)}</p>` : ""}
             ${props.opening_hours ? `<p style="margin: 0 0 5px 0; font-size: 12px;"><b>Hours:</b> ${escapeHtml(props.opening_hours)}</p>` : ""}
-            ${props.tags ? `<p style="margin: 0 0 5px 0; font-size: 12px;"><b>Tags:</b> ${escapeHtml(props.tags)}</p>` : ''}
             ${props.description ? `<p style="margin: 0 0 5px 0; font-size: 12px;">${escapeHtml(props.description)}</p>` : ""}
-            ${props.tags && props.tags.length ? `<p style="margin: 0 0 5px 0; font-size: 12px;"><b>Tags:</b> ${props.tags.map(escapeHtml).join(", ")}</p>` : ""}
+            ${tags.length ? `<p style="margin: 0 0 5px 0; font-size: 12px;"><b>Tags:</b> ${tags.map(escapeHtml).join(", ")}</p>` : ""}
             ${props.owner ? `<p style="margin: 0 0 5px 0; font-size: 12px;"><b>Added by:</b> ${escapeHtml(props.owner)}</p>` : ""}
 
             ${count !== null ? `<p style="margin: 0 0 5px; fonts-size: 12px;"><b>Saved by:</b> ${count} ${count === 1 ? 'person' : 'people'}` : ""}
