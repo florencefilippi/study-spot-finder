@@ -3,6 +3,7 @@ package com.studyspotfinder.studyspot.service;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
+import java.text.NumberFormat;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -15,11 +16,15 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
 import com.studyspotfinder.studyspot.model.LocationSummary;
+import com.studyspotfinder.studyspot.model.Spot;
+import com.studyspotfinder.studyspot.repository.SpotRepository;
 
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
-// Reads both GeoJSON files at startup
+// Finds locations by id
+// SFU spots and cafes from the GeoJSON files at startup
+// Contributor spots from spots table every request
 @Service 
 public class GeoJsonLocationLookup implements LocationLookup {
     
@@ -30,11 +35,13 @@ public class GeoJsonLocationLookup implements LocationLookup {
     private static final String CAFE_PATH = "static/data/vancouver-cafes.geojson";
 
     private final JsonMapper mapper;
+    private final SpotRepository spots;
     private final Map<String, LocationSummary> locations;
 
     // constructor
-    public GeoJsonLocationLookup(JsonMapper mapper) {
+    public GeoJsonLocationLookup(JsonMapper mapper, SpotRepository spots) {
         this.mapper = mapper; // must be set before loadFile() runs
+        this.spots = spots;
 
         Map<String, LocationSummary> loaded = new HashMap<>();
         int sfuCount = loadFile(SFU_PATH, loaded);
@@ -52,6 +59,18 @@ public class GeoJsonLocationLookup implements LocationLookup {
     public Optional<LocationSummary> findById(String id) {
         if (id == null) {
             return  Optional.empty();
+        }
+
+        // contributor spots come from database
+        // so new and renamed spots show up right away
+        if (id.startsWith(Spot.LOCATION_PREFIX)) {
+            try {
+                Long spotId = Long.parseLong(id.substring(Spot.LOCATION_PREFIX.length()));
+                return spots.findById(spotId).map(this::spotToSummary);
+            } catch (NumberFormatException e) {
+                // random id like spot/abc is unknown so 404
+                return Optional.empty();
+            }
         }
 
         // returns empty if map doesnt contain ID
@@ -92,7 +111,18 @@ public class GeoJsonLocationLookup implements LocationLookup {
             name = "Unnamed Location";
         }
 
-        return new LocationSummary(id, name, type, description);
+        return new LocationSummary(id, name, type, description, null);
+    }
+
+    // turn contributor spot into the same summary the GeoJSON spots use
+    private LocationSummary spotToSummary(Spot spot) {
+        return new LocationSummary(
+            spot.getLocationId(),
+            spot.getName(),
+            spot.getType(),
+            spot.getDescription(),
+            spot.getOwnerUsername()
+        );
     }
 
     // Open and parse one file, and features into map, log warnings, return how many were added

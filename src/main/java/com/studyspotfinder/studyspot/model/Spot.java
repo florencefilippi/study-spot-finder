@@ -11,6 +11,10 @@ import jakarta.persistence.Table;
 @Table(name = "spots")
 public class Spot {
 
+    // location ids for contributor spots look like spot spot/5
+    // GeoJSON spots use sfu/... and node/.. so thest cant clash
+    public static final String LOCATION_PREFIX = "spot/";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) 
     private Long id;
@@ -65,4 +69,7 @@ public class Spot {
     // the tags as a list, used by the tables and the map API
     public java.util.List<String> getTagList() { return SpotTags.toList(tags); }
     public String getOwnerUsername() { return ownerUsername; }
+
+    // the id reviews and details page use for this spot
+    public String getLocationId() {return LOCATION_PREFIX + id;}
 }

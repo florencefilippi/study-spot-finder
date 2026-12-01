@@ -4,7 +4,8 @@ import com.studyspotfinder.studyspot.model.BusinessRequestStatus;
 import com.studyspotfinder.studyspot.model.Suggestion;
 import com.studyspotfinder.studyspot.model.SuggestionStatus;
 import com.studyspotfinder.studyspot.repository.BusinessRequestRepository;
-import com.studyspotfinder.studyspot.repository.ReviewRepository;              
+import com.studyspotfinder.studyspot.repository.ReviewRepository;
+import com.studyspotfinder.studyspot.repository.SavedSpotRepository;
 import com.studyspotfinder.studyspot.repository.SpotRepository;                
 import com.studyspotfinder.studyspot.repository.SuggestionRepository;
 
@@ -21,6 +22,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import com.studyspotfinder.studyspot.model.Role;
+import com.studyspotfinder.studyspot.model.Spot;
 import com.studyspotfinder.studyspot.model.User;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -39,7 +41,8 @@ public class AdminController {
     private final SuggestionRepository suggestionRepository;
     private final BusinessRequestRepository businessRequestRepository;
     private final ReviewRepository reviewRepository;   
-    private final SpotRepository spotRepository;       
+    private final SpotRepository spotRepository;
+    private final SavedSpotRepository savedSpotRepository;
 
     private static final DateTimeFormatter DATE_FORMAT =
             DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH).withZone(ZoneId.of("America/Vancouver"));
@@ -48,13 +51,15 @@ public class AdminController {
                            SuggestionRepository suggestionRepository,
                            BusinessRequestRepository businessRequestRepository,
                            ReviewRepository reviewRepository,     
-                           SpotRepository spotRepository) {        
+                           SpotRepository spotRepository,
+                           SavedSpotRepository savedSpotRepository) {        
         this.userRepository = userRepository;
         this.profileRepository = profileRepository;
         this.suggestionRepository = suggestionRepository;
         this.businessRequestRepository = businessRequestRepository;
         this.reviewRepository = reviewRepository;   
-        this.spotRepository = spotRepository;       
+        this.spotRepository = spotRepository;   
+        this.savedSpotRepository = savedSpotRepository;     
     }
 
     @GetMapping("/users")
@@ -104,6 +109,16 @@ public class AdminController {
         }
 
         reviewRepository.deleteByAuthor(user);
+
+        // saves point at user so they must go before user does
+        savedSpotRepository.deleteByUser(user);
+
+        // reviews other people wrote on this users spots before spots are deleted
+        for (Spot spot : spotRepository.findByOwnerUsername(user.getUsername())) {
+            reviewRepository.deleteByLocationId(spot.getLocationId());
+            savedSpotRepository.deleteBySpotId(spot.getLocationId());
+        }
+
         spotRepository.deleteByOwnerUsername(user.getUsername());
         profileRepository.findByUser(user).ifPresent(profileRepository::delete);
         userRepository.delete(user);
