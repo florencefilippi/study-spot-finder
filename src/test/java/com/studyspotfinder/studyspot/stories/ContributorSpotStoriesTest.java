@@ -15,6 +15,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
 import com.studyspotfinder.studyspot.model.Spot;
 
@@ -22,6 +23,13 @@ import com.studyspotfinder.studyspot.model.Spot;
 // US-15 Tags on contributor spots
 class ContributorSpotStoriesTest extends StoryTestBase {
 
+    // replace one field of validForm
+    private RequestPostProcessor replace(String name, String value) {
+        return request -> {
+            request.setParameter(name, value);
+            return request;
+        };
+    }
     
     private MockHttpServletRequestBuilder validForm(MockHttpServletRequestBuilder request) {
         return request.with(asContributor()).with(csrf())
@@ -60,7 +68,7 @@ class ContributorSpotStoriesTest extends StoryTestBase {
     @Test
     @DisplayName("US-8 failure: an empty name is rejected")
     void addNeedsName() throws Exception {
-        String result = page(validForm(post("/contributor/spots")).param("name", ""));
+        String result = page(validForm(post("/contributor/spots")).with(replace("name", "")));
         assertThat(result).contains("Name is required");
         assertThat(spots.findByOwnerUsername("testcontributor")).isEmpty();
     }
@@ -68,7 +76,7 @@ class ContributorSpotStoriesTest extends StoryTestBase {
     @Test
     @DisplayName("US-8 failure: a name over 100 characters is rejected")
     void addRejectsLongName() throws Exception {
-        String result = page(validForm(post("/contributor/spots")).param("name", "x".repeat(101)));
+        String result = page(validForm(post("/contributor/spots")).with(replace("name", "x".repeat(101))));
         assertThat(result).contains("100 characters or less");
         assertThat(spots.findByOwnerUsername("testcontributor")).isEmpty();
     }
@@ -76,8 +84,8 @@ class ContributorSpotStoriesTest extends StoryTestBase {
     @Test
     @DisplayName("US-8 failure: no type, or a type that is not in the list, is rejected")
     void addRejectsBadType() throws Exception {
-        assertThat(page(validForm(post("/contributor/spots")).param("type", ""))).contains("Pick a type");
-        assertThat(page(validForm(post("/contributor/spots")).param("type", "Spaceship")))
+        assertThat(page(validForm(post("/contributor/spots")).with(replace("type", "")))).contains("Pick a type");
+        assertThat(page(validForm(post("/contributor/spots")).with(replace("type", "Spaceship"))))
                 .contains("Pick a type from the list");
         assertThat(spots.findByOwnerUsername("testcontributor")).isEmpty();
     }
@@ -85,7 +93,7 @@ class ContributorSpotStoriesTest extends StoryTestBase {
     @Test
     @DisplayName("US-8 failure: an empty address is rejected")
     void addNeedsAddress() throws Exception {
-        String result = page(validForm(post("/contributor/spots")).param("address", ""));
+        String result = page(validForm(post("/contributor/spots")).with(replace("address", "")));
         assertThat(result).contains("Address is required");
         assertThat(spots.findByOwnerUsername("testcontributor")).isEmpty();
     }
@@ -120,7 +128,8 @@ class ContributorSpotStoriesTest extends StoryTestBase {
         assertThat(form).contains("Study Nook");
 
         mvc.perform(validForm(post("/contributor/spots/" + spot.getId()))
-                        .param("name", "Study Nook 2").param("openingHours", "9am-9pm"))
+                        .with(replace("name", "Study Nook 2"))
+                        .with(replace("openingHours", "9am-9pm")))
                 .andExpect(redirectedUrl("/contributor/spots"));
 
         Spot changed = spots.findById(spot.getId()).orElseThrow();
@@ -132,7 +141,7 @@ class ContributorSpotStoriesTest extends StoryTestBase {
     @DisplayName("US-9 failure: invalid changes are rejected and the old values stay")
     void invalidEditKeepsOldValues() throws Exception {
         Spot spot = saveSpot("testcontributor", "Study Nook");
-        String result = page(validForm(post("/contributor/spots/" + spot.getId())).param("name", ""));
+        String result = page(validForm(post("/contributor/spots/" + spot.getId())).with(replace("name", "")));
         assertThat(result).contains("Name is required");
         assertThat(spots.findById(spot.getId()).orElseThrow().getName()).isEqualTo("Study Nook");
     }
