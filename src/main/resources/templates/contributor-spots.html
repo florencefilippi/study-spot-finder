@@ -13,12 +13,13 @@
 
       <table class="data" th:unless="${#lists.isEmpty(spots)}">
         <thead>
-          <tr><th>Name</th><th>Type</th><th>Hours</th><th></th><th></th></tr>
+          <tr><th>Name</th><th>Type</th><th>Tags</th><th>Hours</th><th></th><th></th></tr>
         </thead>
         <tbody>
           <tr th:each="spot : ${spots}">
             <td th:text="${spot.name}">Name</td>
             <td th:text="${spot.type}">Type</td>
+            <td><span class="tag" th:each="t : ${spot.tagList}" th:text="${t}">tag</span></td>
             <td th:text="${spot.openingHours}">Hours</td>
             <td><a th:href="@{/contributor/spots/{id}/edit(id=${spot.id})}">Edit</a></td>
             <td>
