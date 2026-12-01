@@ -265,3 +265,5 @@ button.btn-danger:hover { background: #a6192e; color: white; }
     word-break: break-word;
 
 }
+
+.tag { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 999px; background: #eceff1; font-size: 0.85rem; }
