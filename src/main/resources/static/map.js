@@ -247,6 +247,7 @@ function filterAndRenderMarkers() {
   const cafesToggle = document.getElementById("cafeToggle");
   if (cafesToggle && cafesToggle.checked && cafeGeojsonData) {
     addGeoJSONToLayer(cafeGeojsonData);
+    addGeoJSONToLayer(burnabyCafeGeojsonData);
   }
   
   const surreyToggle = document.getElementById('SurreyToggle');
@@ -285,7 +286,7 @@ function filterAndRenderMarkers() {
         }
     }
 
-  const sfuToggle = document.getElementById("SFUToggle");
+  const sfuToggle = document.getElementById("SFUBurnabyToggle");
   if (sfuToggle && sfuToggle.checked && sfuGeojsonData) {
     // Gather checked sub-categories
     const sfuCheckboxes = document.querySelectorAll(
@@ -320,7 +321,7 @@ if (cafeToggle) {
   cafeToggle.addEventListener("change", filterAndRenderMarkers);
 }
 
-const sfuToggle = document.getElementById("SFUToggle");
+const sfuToggle = document.getElementById("SFUBurnabyToggle");
 if (sfuToggle) {
   sfuToggle.addEventListener("change", filterAndRenderMarkers);
 }
