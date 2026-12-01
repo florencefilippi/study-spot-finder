@@ -5,6 +5,9 @@ const map = L.map("map").setView([initialLat, initialLng], 15);
 
 const cafeGeoJSONPath = "data/vancouver-cafes.geojson";
 const sfuGeoJSONPath = "data/sfu-studySpots.geojson";
+const SurreyGeoJSONPath = 'data/SFU_Surrey_Study_Locations.geojson';
+const VancouverGeoJSONPath = 'data/SFU_Vancouver_Study_Locations.geojson';
+const burnabyCafeGeoJSONPath = 'data/burnaby-cafes.geojson';
 let savedIds = new Set();
 let saveCounts = {};
 
@@ -56,23 +59,32 @@ map.addControl(searchControl);
 let cafeGeojsonData = null;
 let communityGeojsonData = null; // approved user suggestions
 let sfuGeojsonData = null;
+let surreyGeojsonData = null;
+let vancouverGeojsonData = null;
+let burnabyCafeGeojsonData = null;
 let spotGeojsonData = null;
 
 async function loadAllData() {
   try {
     // Fetch both files concurrently
-    const [cafeRes, sfuRes] = await Promise.all([
+    const [cafeRes, sfuRes, SurreyRes, VancouverRes, burnabyCafeRes] = await Promise.all([
       fetch(cafeGeoJSONPath),
       fetch(sfuGeoJSONPath),
+      fetch(SurreyGeoJSONPath),
+      fetch(VancouverGeoJSONPath),
+      fetch(burnabyCafeGeoJSONPath),
     ]);
 
-    if (!cafeRes.ok || !sfuRes.ok) {
+    if (!cafeRes.ok || !sfuRes.ok || SurreyRes || VancouverRes || burnabyCafeRes) {
       throw new Error("Failed to load one or more GeoJSON files.");
     }
 
     cafeGeojsonData = await cafeRes.json();
     sfuGeojsonData = await sfuRes.json();
-
+    surreyGeojsonData = await SurreyRes.json();
+    vancouverGeojsonData = await VancouverRes.json();
+    burnabyCafeGeojsonData = await burnabyCafeRes.json(); // Burnaby cafes
+    
     // Render markers initially based on default checked boxes
     filterAndRenderMarkers();
   } catch (error) {
@@ -191,6 +203,7 @@ function onEachFeature(feature, layer) {
             <h3 style="margin: 0 0 5px 0; font-size: 16px;">${escapeHtml(name)}</h3>
             ${props.type ? `<p style="margin: 0 0 3px 0; font-size: 12px;"><b>Type:</b> ${escapeHtml(props.type)}</p>` : ""}
             ${props.opening_hours ? `<p style="margin: 0 0 5px 0; font-size: 12px;"><b>Hours:</b> ${escapeHtml(props.opening_hours)}</p>` : ""}
+            ${props.tags ? `<p style="margin: 0 0 5px 0; font-size: 12px;"><b>Tags:</b> ${escapeHtml(props.tags)}</p>` : ''}
             ${props.description ? `<p style="margin: 0 0 5px 0; font-size: 12px;">${escapeHtml(props.description)}</p>` : ""}
             ${props.owner ? `<p style="margin: 0 0 5px 0; font-size: 12px;"><b>Added by:</b> ${escapeHtml(props.owner)}</p>` : ""}
 
@@ -235,6 +248,42 @@ function filterAndRenderMarkers() {
   if (cafesToggle && cafesToggle.checked && cafeGeojsonData) {
     addGeoJSONToLayer(cafeGeojsonData);
   }
+  
+  const surreyToggle = document.getElementById('SurreyToggle');
+    if(surreyToggle && surreyToggle.checked && surreyGeojsonData) {
+        // Gather checked sub-categories
+        const sfuCheckboxes = document.querySelectorAll('#filterForm input[name="category"]:checked');
+        const checkedTypes = Array.from(sfuCheckboxes).map(cb => cb.value.toLowerCase());
+
+        // Only render if at least one sub-category is checked
+        if (checkedTypes.length > 0) {
+            addGeoJSONToLayer(surreyGeojsonData, function(feature) {
+                const props = feature.properties || {};
+                const featureType = (props.type || '').toLowerCase();
+                
+                // Return true if the feature matches ANY of the checked SFU categories
+                return checkedTypes.some(type => featureType.includes(type));
+            });
+        }
+    }
+
+    const vancouverToggle = document.getElementById('VancouverToggle');
+    if(vancouverToggle && vancouverToggle.checked && vancouverGeojsonData) {
+        // Gather checked sub-categories
+        const sfuCheckboxes = document.querySelectorAll('#filterForm input[name="category"]:checked');
+        const checkedTypes = Array.from(sfuCheckboxes).map(cb => cb.value.toLowerCase());
+
+        // Only render if at least one sub-category is checked
+        if (checkedTypes.length > 0) {
+            addGeoJSONToLayer(vancouverGeojsonData, function(feature) {
+                const props = feature.properties || {};
+                const featureType = (props.type || '').toLowerCase();
+                
+                // Return true if the feature matches ANY of the checked SFU categories
+                return checkedTypes.some(type => featureType.includes(type));
+            });
+        }
+    }
 
   const sfuToggle = document.getElementById("SFUToggle");
   if (sfuToggle && sfuToggle.checked && sfuGeojsonData) {
@@ -274,6 +323,16 @@ if (cafeToggle) {
 const sfuToggle = document.getElementById("SFUToggle");
 if (sfuToggle) {
   sfuToggle.addEventListener("change", filterAndRenderMarkers);
+}
+
+const surreyToggle = document.getElementById('SurreyToggle');
+if (surreyToggle) {
+    surreyToggle.addEventListener('change', filterAndRenderMarkers);
+}
+
+const vancouverToggle = document.getElementById('VancouverToggle');
+if (vancouverToggle) {
+    vancouverToggle.addEventListener('change', filterAndRenderMarkers);
 }
 
 // redraw when the contributor spots toggle changes
