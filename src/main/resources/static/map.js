@@ -205,6 +205,7 @@ function onEachFeature(feature, layer) {
             ${props.opening_hours ? `<p style="margin: 0 0 5px 0; font-size: 12px;"><b>Hours:</b> ${escapeHtml(props.opening_hours)}</p>` : ""}
             ${props.tags ? `<p style="margin: 0 0 5px 0; font-size: 12px;"><b>Tags:</b> ${escapeHtml(props.tags)}</p>` : ''}
             ${props.description ? `<p style="margin: 0 0 5px 0; font-size: 12px;">${escapeHtml(props.description)}</p>` : ""}
+            ${props.tags && props.tags.length ? `<p style="margin: 0 0 5px 0; font-size: 12px;"><b>Tags:</b> ${props.tags.map(escapeHtml).join(", ")}</p>` : ""}
             ${props.owner ? `<p style="margin: 0 0 5px 0; font-size: 12px;"><b>Added by:</b> ${escapeHtml(props.owner)}</p>` : ""}
 
             ${count !== null ? `<p style="margin: 0 0 5px; fonts-size: 12px;"><b>Saved by:</b> ${count} ${count === 1 ? 'person' : 'people'}` : ""}

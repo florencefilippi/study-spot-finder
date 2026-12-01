@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns::sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <!--goes inside every page's <head>. It takes the page title as input. -->
 <head th:fragment="head(title)">
@@ -7,7 +7,11 @@
   <!-- Makes the page scale properly on phones -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title th:text="${title}">Study Spot Finder</title>
-  <!-- Loads our CSS file from src/main/resources/static/style.css -->
+  <!-- Fonts: Bricolage Grotesque for headings, Figtree for everything else -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Figtree:wght@400;500;600&amp;display=swap">
+  <!-- Loads our CSS file from src/main/resources/static/css/style.css -->
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 

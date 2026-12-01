@@ -35,6 +35,10 @@ public class Spot {
 
     private String openingHours;
 
+    // comma separated, lowercase, for example "quiet,outlets" (see SpotTags)
+    @Column(length = 255)
+    private String tags;
+
     // Username of the contributor who created the spot 
     @Column(nullable = false)
     private String ownerUsername;
@@ -60,6 +64,10 @@ public class Spot {
     public void setDescription(String description) { this.description = description; }
     public String getOpeningHours() { return openingHours; }
     public void setOpeningHours(String openingHours) { this.openingHours = openingHours; }
+    public String getTags() { return tags; }
+    public void setTags(String tags) { this.tags = tags; }
+    // the tags as a list, used by the tables and the map API
+    public java.util.List<String> getTagList() { return SpotTags.toList(tags); }
     public String getOwnerUsername() { return ownerUsername; }
 
     // the id reviews and details page use for this spot

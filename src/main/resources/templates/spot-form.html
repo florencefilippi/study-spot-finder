@@ -25,6 +25,10 @@
         <input type="text" id="address" th:field="*{address}">
         <p class="error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></p>
 
+        <label for="tags">Tags (optional, separated by commas, up to 5, for example quiet, outlets, wifi):</label>
+        <input type="text" id="tags" th:field="*{tags}">
+        <p class="error" th:if="${#fields.hasErrors('tags')}" th:errors="*{tags}"></p>
+
         <label for="openingHours">Opening hours (optional):</label>
         <input type="text" id="openingHours" th:field="*{openingHours}">
         <p class="error" th:if="${#fields.hasErrors('openingHours')}" th:errors="*{openingHours}"></p>

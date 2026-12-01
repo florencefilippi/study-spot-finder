@@ -5,14 +5,39 @@
   <div th:replace="~{fragments :: navbar}"></div>
 
   <main>
-    <div class="card">
-      <h1>Home</h1>
-      <p>Welcome, <span sec:authentication="name"></span>!</p>
-      <h2>Find your next study spot</h2>
-      <p>Browse cafes and study spaces around SFU and Vancouver.</p>
+    <!-- Welcome banner -->
+    <div class="card hero">
+      <h1>Welcome, <span sec:authentication="name"></span>!</h1>
+      <p>Find a quiet place with outlets and free seats around SFU and Vancouver.</p>
       <a class="btn" th:href="@{/map}">Open the map</a>
-      <a class="btn" th:href="@{/suggestions/new}">Suggest a study spot</a>
-      <a class="btn" th:href="@{/suggestions/mine}">My suggestions</a>
+      <a class="btn btn-secondary" th:href="@{/suggestions/new}">Suggest a study spot</a>
+    </div>
+
+    <!-- Shortcuts -->
+    <div class="feature-grid">
+      <div class="card">
+        <h3>Saved spots</h3>
+        <p>Your favourite places to study, all in one list.</p>
+        <a class="btn btn-small btn-secondary" th:href="@{/saved}">View saved</a>
+      </div>
+
+      <div class="card">
+        <h3>My suggestions</h3>
+        <p>See whether the spots you suggested were approved.</p>
+        <a class="btn btn-small btn-secondary" th:href="@{/suggestions/mine}">View suggestions</a>
+      </div>
+
+      <div class="card" sec:authorize="hasRole('CONTRIBUTOR')">
+        <h3>My listings</h3>
+        <p>Add or update your business's study spot details.</p>
+        <a class="btn btn-small btn-secondary" th:href="@{/contributor/spots}">Manage listings</a>
+      </div>
+
+      <div class="card" sec:authorize="hasRole('ADMIN')">
+        <h3>Admin</h3>
+        <p>Review suggestions, business requests and users.</p>
+        <a class="btn btn-small btn-secondary" th:href="@{/admin}">Go to dashboard</a>
+      </div>
     </div>
   </main>
 
