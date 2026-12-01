@@ -1,0 +1,335 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "sfu-sry/fraser-library-individual-study-carrels",
+      "properties": {
+        "name": "Fraser Library — Individual Study Carrels",
+        "type": "Academic & Study Space & Library",
+        "description": "Quiet individual study carrels.",
+        "tags": "quiet individual study",
+        "campus": "Surrey",
+        "building": "SFU at Central City (SRYC), Podium 3",
+        "level": "Podium 3",
+        "room": "Library",
+        "source": "https://www.sfu.ca/surrey/students/campus-space/study-spaces-.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.84948,
+          49.187622
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-sry/fraser-library-silent-study-room",
+      "properties": {
+        "name": "Fraser Library — Silent Study Room",
+        "type": "Academic & Study Space & Library",
+        "description": "Silent individual study room.",
+        "tags": "silent individual study",
+        "campus": "Surrey",
+        "building": "SFU at Central City (SRYC), Podium 3",
+        "level": "Podium 3",
+        "room": "3650",
+        "source": "https://www.sfu.ca/surrey/students/campus-space/study-spaces-.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.849323,
+          49.1876
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-sry/fraser-library-drop-in-computer-workstations",
+      "properties": {
+        "name": "Fraser Library — Drop-in Computer Workstations",
+        "type": "Technical Seating & Library",
+        "description": "Drop-in computer workstations.",
+        "tags": "computer workstations",
+        "campus": "Surrey",
+        "building": "SFU at Central City (SRYC), Podium 3",
+        "level": "Podium 3",
+        "room": "Area 3600",
+        "source": "https://www.sfu.ca/surrey/students/campus-space/study-spaces-.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.849194,
+          49.187538
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-sry/yosef-wosk-learning-commons",
+      "properties": {
+        "name": "Yosef Wosk Learning Commons",
+        "type": "Academic & Study Space",
+        "description": "Study and learning commons.",
+        "tags": "learning commons",
+        "campus": "Surrey",
+        "building": "SFU at Central City (SRYC), Podium 3",
+        "level": "Podium 3",
+        "room": "3695",
+        "source": "https://www.sfu.ca/surrey/students/campus-space/study-spaces-.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.849114,
+          49.187448
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-sry/fraser-library-team-rooms",
+      "properties": {
+        "name": "Fraser Library — Team Rooms",
+        "type": "Library / Group Study",
+        "description": "Team rooms for group study; booking may be required.",
+        "tags": "bookable group study",
+        "campus": "Surrey",
+        "building": "SFU at Central City (SRYC), Podium 3",
+        "level": "Podium 3",
+        "room": "3658, 3660, 3662, 3664, 3666, 3668, 3670",
+        "source": "https://www.sfu.ca/surrey/students/campus-space/study-spaces-.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.849097,
+          49.187344
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-sry/podium-3-lounge",
+      "properties": {
+        "name": "Podium 3 Lounge",
+        "type": "Indoor Seating",
+        "description": "Lounge at the entrance to Podium 3.",
+        "tags": "lounge / individual study",
+        "campus": "Surrey",
+        "building": "SFU at Central City (SRYC), Podium 3",
+        "level": "Podium 3",
+        "room": "Lounge 341",
+        "source": "https://www.sfu.ca/surrey/students/campus-space/study-spaces-.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.849147,
+          49.187244
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-sry/galleria-3-student-lounge-west",
+      "properties": {
+        "name": "Galleria 3 — Student Lounge (West)",
+        "type": "Social Lounge",
+        "description": "Student lounge next to the west stairwell.",
+        "tags": "student lounge",
+        "campus": "Surrey",
+        "building": "SFU at Central City (SRYC)",
+        "level": "Galleria 3",
+        "room": "312",
+        "source": "https://www.sfu.ca/surrey/students/campus-space/study-spaces-.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.849254,
+          49.187167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-sry/galleria-3-student-lounge-east",
+      "properties": {
+        "name": "Galleria 3 — Student Lounge (East)",
+        "type": "Social Lounge",
+        "description": "Student lounge next to the east stairwell.",
+        "tags": "student lounge",
+        "campus": "Surrey",
+        "building": "SFU at Central City (SRYC)",
+        "level": "Galleria 3",
+        "room": "332",
+        "source": "https://www.sfu.ca/surrey/students/campus-space/study-spaces-.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.8494,
+          49.187124
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-sry/galleria-3-student-lounge",
+      "properties": {
+        "name": "Galleria 3 — Student Lounge",
+        "type": "Social Lounge",
+        "description": "Lounge with microwave and seating, near SFSS offices.",
+        "tags": "student lounge",
+        "campus": "Surrey",
+        "building": "SFU at Central City (SRYC)",
+        "level": "Galleria 3",
+        "room": "3396",
+        "source": "https://www.sfu.ca/surrey/students/campus-space/study-spaces-.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.84956,
+          49.187124
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-sry/galleria-3-open-study-areas",
+      "properties": {
+        "name": "Galleria 3 — Open Study Areas",
+        "type": "Academic & Study Space",
+        "description": "Open areas at the southeast tip of Galleria 3.",
+        "tags": "open study area",
+        "campus": "Surrey",
+        "building": "SFU at Central City (SRYC)",
+        "level": "Galleria 3",
+        "room": "319 and 321",
+        "source": "https://www.sfu.ca/surrey/students/campus-space/study-spaces-.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.849706,
+          49.187167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-sry/galleria-4-student-lounges",
+      "properties": {
+        "name": "Galleria 4 — Student Lounges",
+        "type": "Social Lounge",
+        "description": "Student lounges by the west and east stairwells.",
+        "tags": "student lounge",
+        "campus": "Surrey",
+        "building": "SFU at Central City (SRYC)",
+        "level": "Galleria 4",
+        "room": "412 and 432",
+        "source": "https://www.sfu.ca/surrey/students/campus-space/study-spaces-.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.849813,
+          49.187244
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-sry/galleria-4-open-study-areas",
+      "properties": {
+        "name": "Galleria 4 — Open Study Areas",
+        "type": "Academic & Study Space",
+        "description": "Open areas at the southeast tip of Galleria 4.",
+        "tags": "open study area",
+        "campus": "Surrey",
+        "building": "SFU at Central City (SRYC)",
+        "level": "Galleria 4",
+        "room": "419 and 421",
+        "source": "https://www.sfu.ca/surrey/students/campus-space/study-spaces-.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.849863,
+          49.187344
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-sry/galleria-5-student-lounges",
+      "properties": {
+        "name": "Galleria 5 — Student Lounges",
+        "type": "Social Lounge",
+        "description": "Student lounges by the west and east stairwells.",
+        "tags": "student lounge",
+        "campus": "Surrey",
+        "building": "SFU at Central City (SRYC)",
+        "level": "Galleria 5",
+        "room": "512 and 532",
+        "source": "https://www.sfu.ca/surrey/students/campus-space/study-spaces-.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.849846,
+          49.187448
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-sry/galleria-5-open-study-areas",
+      "properties": {
+        "name": "Galleria 5 — Open Study Areas",
+        "type": "Academic & Study Space",
+        "description": "Open areas at the southeast tip of Galleria 5.",
+        "tags": "open study area",
+        "campus": "Surrey",
+        "building": "SFU at Central City (SRYC)",
+        "level": "Galleria 5",
+        "room": "519 and 521",
+        "source": "https://www.sfu.ca/surrey/students/campus-space/study-spaces-.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.849766,
+          49.187538
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sfu-sry/galleria-5-open-team-areas",
+      "properties": {
+        "name": "Galleria 5 — Open Team Areas",
+        "type": "Social Lounge & academic & Study Space",
+        "description": "Open team areas at the northeast and northwest tips.",
+        "tags": "open group study",
+        "campus": "Surrey",
+        "building": "SFU at Central City (SRYC)",
+        "level": "Galleria 5",
+        "room": "5002 and 5399",
+        "source": "https://www.sfu.ca/surrey/students/campus-space/study-spaces-.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.849637,
+          49.1876
+        ]
+      }
+    }
+  ]
+}

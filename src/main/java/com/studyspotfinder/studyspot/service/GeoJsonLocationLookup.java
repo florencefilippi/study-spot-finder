@@ -33,6 +33,9 @@ public class GeoJsonLocationLookup implements LocationLookup {
     // Paths for feature locations
     private static final String SFU_PATH = "static/data/sfu-studySpots.geojson";
     private static final String CAFE_PATH = "static/data/vancouver-cafes.geojson";
+    private static final String surrey_PATH = "static/data/SFU_Surrey_Study_Locations.geojson";
+    private static final String vancouver_PATH = "static/data/SFU_Vancouver_Study_Locations.geojson";    
+    private static final String burnaby_cafe_PATH = "static/data/burnaby-cafes.geojson";
 
     private final JsonMapper mapper;
     private final SpotRepository spots;
@@ -46,6 +49,9 @@ public class GeoJsonLocationLookup implements LocationLookup {
         Map<String, LocationSummary> loaded = new HashMap<>();
         int sfuCount = loadFile(SFU_PATH, loaded);
         int cafeCount = loadFile(CAFE_PATH, loaded);
+        int surreyCount = loadFile(surrey_PATH, loaded);
+        int vancouverCount = loadFile(vancouver_PATH, loaded);
+        int burnabyCafeCount = loadFile(burnaby_cafe_PATH, loaded);
 
         // freeze
         this.locations = Map.copyOf(loaded);
