@@ -14,11 +14,15 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.studyspotfinder.studyspot.model.Review;
+import com.studyspotfinder.studyspot.model.ReviewService;
 import com.studyspotfinder.studyspot.model.Spot;
 import com.studyspotfinder.studyspot.model.SpotForm;
+import com.studyspotfinder.studyspot.repository.SavedSpotRepository;
 import com.studyspotfinder.studyspot.repository.SpotRepository;
 import com.studyspotfinder.studyspot.service.GeocodingService;
 
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 
 @Controller
@@ -31,10 +35,19 @@ public class ContributorSpotController {
 
     private final SpotRepository spots;
     private final GeocodingService geocodingService;
+    private final ReviewService reviewService;
+    private final SavedSpotRepository savedSpotRepository;
 
-    public ContributorSpotController(SpotRepository spots, GeocodingService geocodingService) {
+    public ContributorSpotController(
+        SpotRepository spots,
+        GeocodingService geocodingService,
+        ReviewService reviewService,
+        SavedSpotRepository savedSpotRepository
+    ) {
         this.spots = spots;
         this.geocodingService = geocodingService;
+        this.reviewService = reviewService;
+        this.savedSpotRepository = savedSpotRepository;
     }
 
     @GetMapping
@@ -103,8 +116,14 @@ public class ContributorSpotController {
     }
     
     @PostMapping("/{id}/delete")
+    @Transactional
     public String delete(@PathVariable Long id, Principal principal) {
         Spot spot = ownedSpot(id, principal);
+
+        // reviews store spot id as text so database wont remove them
+        reviewService.deleteReviewsForLocation(spot.getLocationId());
+        savedSpotRepository.deleteBySpotId(spot.getLocationId());
+
         spots.delete(spot);
         return "redirect:/contributor/spots";
     }

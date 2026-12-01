@@ -35,6 +35,11 @@
 
             <!-- Review Form or Already Reviewed State  -->
             <section class="review-submission">
+                <!-- Contributor trying to review own spot -->
+                <p th:if="${ownSpot and error == null}" class="info-message">
+                    This is your spot, so you can't review it.
+                </p>
+
                 <p th:if="${alreadyReviewed and error == null}" class="info-message">
                     You've already reviewed this spot.
                 </p>

@@ -24,6 +24,7 @@ import com.studyspotfinder.studyspot.service.ReviewValidationException;
 public class ReviewService {
     
     private static final String ALREADY_REVIEWED = "You've already reviewed this spot.";
+    private static final String OWN_SPOT = "You can't review your own spot.";
 
     // dates are shown at b.c. time
     private static final DateTimeFormatter DATE_FORMAT = 
@@ -65,9 +66,11 @@ public class ReviewService {
     // username always comes from the logged in user
     public Review addReview(String locationId, String username, String rawText, Integer rating) {
         // location must exist
-        if (locationLookup.findById(locationId).isEmpty()) {
-            // no location was found
-            throw new LocationNotFoundException(locationId);
+        LocationSummary location = locationLookup.findById(locationId).orElseThrow(() -> new LocationNotFoundException(locationId));
+
+        // contributors can review own spot
+        if (location.isOwnedBy(username)) {
+            throw new ReviewValidationException(OWN_SPOT);
         }
 
         String text = cleanText(rawText);
@@ -132,6 +135,13 @@ public class ReviewService {
         reviewRepository.delete(review);
 
         return review.getLocationId();
+    }
+
+    // deletes every review on one location
+    // used when contributor spot is deleted
+    @Transactional
+    public void deleteReviewsForLocation(String locationId) {
+        reviewRepository.deleteByLocationId(locationId);
     }
 
     // helper to map into ReviewView
