@@ -34,7 +34,8 @@
       "properties": {
         "name": "Academic Quadrangle (AQ Northeast)",
         "type": "Indoor Seating",
-        "description": "Northeast corner of the AQ near student services, departmental offices, and bench seating."
+        "description": "Northeast corner of the AQ near student services, departmental offices, and bench seating.",
+        "tags": "quiet, indoor, seating"
       },
       "geometry": {
         "type": "Point",
