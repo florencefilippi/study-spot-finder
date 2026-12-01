@@ -9,7 +9,7 @@ import static org.springframework.security.test.web.servlet.response.SecurityMoc
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import org.junit.jupiter.api.DisplayName;
@@ -154,9 +154,9 @@ class AccountStoriesTest extends StoryTestBase {
     @Test
     @DisplayName("US-2 failure: protected pages redirect to the login page when logged out")
     void protectedPagesNeedLogin() throws Exception {
-        mvc.perform(get("/map")).andExpect(redirectedUrlPattern("**/login"));
-        mvc.perform(get("/home")).andExpect(redirectedUrlPattern("**/login"));
-        mvc.perform(get("/profile")).andExpect(redirectedUrlPattern("**/login"));
+        mvc.perform(get("/map")).andExpect(redirectedUrl("/login"));
+        mvc.perform(get("/home")).andExpect(redirectedUrl("/login"));
+        mvc.perform(get("/profile")).andExpect(redirectedUrl("/login"));
     }
 
     // ---------------- US-3 Logout ----------------
@@ -172,7 +172,7 @@ class AccountStoriesTest extends StoryTestBase {
     @DisplayName("US-3 failure: after logging out, protected pages need a login again")
     void afterLogoutPagesAreProtected() throws Exception {
         // a request with no logged in user is what the browser sends after logout
-        mvc.perform(get("/home")).andExpect(redirectedUrlPattern("**/login"));
+        mvc.perform(get("/home")).andExpect(redirectedUrl("/login"));
     }
 
     // ---------------- US-4 Role-based views ----------------
